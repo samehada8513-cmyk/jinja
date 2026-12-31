@@ -30,7 +30,7 @@ header button[aria-pressed=true],header .main{background:#fff;color:#a82612;bord
 @media(min-width:680px){.top{grid-template-columns:1.1fr 1fr;align-items:center}.hd{grid-column:1/-1}}
 </style>
 <header><div class="in top">
-<div class="hd"><h1>方角と神社</h1><button id="pl" type="button"></button><button id="gps" class="main" hidden>現在地を取得する</button></div>
+<div class="hd"><h1>方角と神社</h1><button id="pl" type="button"></button><button id="tolog" type="button">参拝記録帳 →</button><button id="gps" class="main" hidden>現在地を取得する</button></div>
 <canvas id="map" role="img" aria-label="現在地を中心にした方位地図。なぞると方角が変わります"></canvas>
 <div>
 <div class="now" aria-live="polite"><span id="dn"></span><span id="dg"></span></div>
@@ -92,7 +92,7 @@ footer{background:var(--band);color:#fff;font-size:14px;padding:20px 0}footer p{
 <section id="res"><div class="in"><h2 id="rt"></h2><p class="n" id="os" role="status" hidden></p><ol id="ls"></ol>
 <h2 style="margin-top:28px">地元の神社をGoogleマップで探す</h2>
 <p class="n" style="margin-bottom:10px">選んだ方角へ進んだ地点を中心に「神社」を検索します。</p><div class="more" id="gm"></div></div></section>
-<section id="visits"><div class="in"><h2>参拝の記録</h2>
+<section id="visits"><div class="in"><h2>参拝記録帳</h2>
 <p class="n" style="margin:0 0 12px">お参りした神社と日時を残せます。上の一覧で「記録」を押すと、神社名と出発地からの方角が入ります。記録はこのブラウザの中だけに保存されます。</p>
 <div class="vstat" id="vst"></div>
 <form id="vf" autocomplete="off">
@@ -271,6 +271,8 @@ $('vfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
  catch{vmsg('読み込めませんでした。「書き出す」で作ったファイルを選んでください。',1)}};
 addEventListener('storage',e=>{if(e.key===VK){V=vload();vRender()}});
 vReset();vRender();
+$('tolog').onclick=()=>{$('visits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});history.replaceState(null,'','#visits')};
+if(location.hash==='#visits')requestAnimationFrame(()=>$('visits').scrollIntoView());
 measure();upd();near();loadT();
 }
 </script></body></html>
