@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>方角と神社</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='256' fill='%23c3321c'/%3E%3Ccircle cx='256' cy='256' r='196' fill='none' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M256 14 L278 58 L234 58 Z' fill='%23fff'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M118 150 Q256 182 394 150 L388 184 Q256 208 124 184 Z'/%3E%3Crect x='150' y='196' width='212' height='18'/%3E%3Crect x='245' y='212' width='22' height='34'/%3E%3Crect x='160' y='244' width='192' height='22'/%3E%3Cpath d='M186 212 L214 212 L210 372 L178 372 Z'/%3E%3Cpath d='M298 212 L326 212 L334 372 L302 372 Z'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="現在の場所を中心にした方位地図で、選んだ方角にある神社を探すツール。場所を決め、方位盤をなぞって方角を選ぶと、その方角の神社が距離順に並ぶ。その年の恵方もワンタップで選べる。朱色の地に丸い方位盤。恵方参り、方位コンパス、shrine compass。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <style>
@@ -19,7 +20,8 @@ button{cursor:pointer}:focus-visible{outline:3px solid #ffd24a;outline-offset:2p
 header{background:var(--band);color:#fff;padding:18px 0 20px}
 .top{display:grid;gap:10px 32px}
 #gps{width:100%}.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-size:32px}#pl{font-size:15px}
+h1{font-size:32px;display:flex;align-items:center;gap:10px}#pl{font-size:15px}
+.logo{width:44px;height:44px;flex:none;border-radius:50%;box-shadow:0 0 0 2px #ffffff55}
 #map{display:block;width:100%;max-width:460px;margin:auto;aspect-ratio:1;touch-action:none;cursor:grab}
 .now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}#dn{font-size:44px}#dg{font-size:17px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -30,7 +32,7 @@ header button[aria-pressed=true],header .main{background:#fff;color:#a82612;bord
 @media(min-width:680px){.top{grid-template-columns:1.1fr 1fr;align-items:center}.hd{grid-column:1/-1}}
 </style>
 <header><div class="in top">
-<div class="hd"><h1>方角と神社</h1><button id="pl" type="button"></button><button id="tolog" type="button">参拝記録帳 →</button><button id="gps" class="main" hidden>現在地を取得する</button></div>
+<div class="hd"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#c3321c"/><circle cx="256" cy="256" r="196" fill="none" stroke="#fff" stroke-width="10"/><g stroke="#fff" stroke-linecap="round"><g stroke-width="12"><line x1="256" y1="60" x2="256" y2="28" transform="rotate(90 256 256)"/><line x1="256" y1="60" x2="256" y2="28" transform="rotate(180 256 256)"/><line x1="256" y1="60" x2="256" y2="28" transform="rotate(270 256 256)"/></g><g stroke-width="7"><line x1="256" y1="60" x2="256" y2="40" transform="rotate(45 256 256)"/><line x1="256" y1="60" x2="256" y2="40" transform="rotate(135 256 256)"/><line x1="256" y1="60" x2="256" y2="40" transform="rotate(225 256 256)"/><line x1="256" y1="60" x2="256" y2="40" transform="rotate(315 256 256)"/></g></g><path d="M256 14 L278 58 L234 58 Z" fill="#fff"/><g fill="#fff"><path d="M118 150 Q256 182 394 150 L388 184 Q256 208 124 184 Z"/><rect x="150" y="196" width="212" height="18" rx="2"/><rect x="245" y="212" width="22" height="34"/><rect x="160" y="244" width="192" height="22" rx="2"/><path d="M186 212 L214 212 L210 372 L178 372 Z"/><path d="M298 212 L326 212 L334 372 L302 372 Z"/></g></svg>方角と神社</h1><button id="pl" type="button"></button><button id="tolog" type="button">参拝記録帳 →</button><button id="gps" class="main" hidden>現在地を取得する</button></div>
 <canvas id="map" role="img" aria-label="現在地を中心にした方位地図。なぞると方角が変わります"></canvas>
 <div>
 <div class="now" aria-live="polite"><span id="dn"></span><span id="dg"></span></div>

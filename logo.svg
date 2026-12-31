@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="方角と神社">
+  <!-- 朱の地 -->
+  <circle cx="256" cy="256" r="256" fill="#c3321c"/>
+  <!-- 方位盤の輪 -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#fff" stroke-width="10"/>
+  <!-- 16方位の目盛り（東西南北は長く） -->
+  <g stroke="#fff" stroke-linecap="round">
+    <g stroke-width="12">
+      <line x1="256" y1="60" x2="256" y2="28" transform="rotate(90 256 256)"/>
+      <line x1="256" y1="60" x2="256" y2="28" transform="rotate(180 256 256)"/>
+      <line x1="256" y1="60" x2="256" y2="28" transform="rotate(270 256 256)"/>
+    </g>
+    <g stroke-width="7">
+      <line x1="256" y1="60" x2="256" y2="40" transform="rotate(45 256 256)"/>
+      <line x1="256" y1="60" x2="256" y2="40" transform="rotate(135 256 256)"/>
+      <line x1="256" y1="60" x2="256" y2="40" transform="rotate(225 256 256)"/>
+      <line x1="256" y1="60" x2="256" y2="40" transform="rotate(315 256 256)"/>
+    </g>
+  </g>
+  <!-- 北を指す印 -->
+  <path d="M256 14 L278 58 L234 58 Z" fill="#fff"/>
+  <!-- 鳥居 -->
+  <g fill="#fff">
+    <!-- 笠木（両端が反り上がる） -->
+    <path d="M118 150 Q256 182 394 150 L388 184 Q256 208 124 184 Z"/>
+    <!-- 島木 -->
+    <rect x="150" y="196" width="212" height="18" rx="2"/>
+    <!-- 額束 -->
+    <rect x="245" y="212" width="22" height="34"/>
+    <!-- 貫 -->
+    <rect x="160" y="244" width="192" height="22" rx="2"/>
+    <!-- 柱（下に向かって少し開く） -->
+    <path d="M186 212 L214 212 L210 372 L178 372 Z"/>
+    <path d="M298 212 L326 212 L334 372 L302 372 Z"/>
+  </g>
+</svg>
