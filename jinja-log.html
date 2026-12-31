@@ -1,0 +1,397 @@
+<title>参拝記録帳</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column — form card on top, then a year-grouped timeline of visits like pages of a 御朱印帳 */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #1f2a27;
+  --muted: #5f6d68;
+  --line: #d9e0dc;
+  --moss: #2f5d4a;
+  --shu: #c23b22;
+  --shu-soft: #f7e3dd;
+  --field: #f8faf8;
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a18; --surface: #1c2421; --ink: #e6ece9; --muted: #9aa8a2;
+    --line: #2f3a36; --moss: #7fb89d; --shu: #ec6e55; --shu-soft: #3a211b; --field: #18201d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a18; --surface: #1c2421; --ink: #e6ece9; --muted: #9aa8a2;
+  --line: #2f3a36; --moss: #7fb89d; --shu: #ec6e55; --shu-soft: #3a211b; --field: #18201d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px;
+}
+.wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: 2rem; margin: 0; letter-spacing: .08em; text-wrap: balance; }
+h1 .torii { color: var(--shu); margin-right: .3em; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: .9rem; }
+.stats { display: flex; gap: 20px; font-variant-numeric: tabular-nums; }
+.stat { display: flex; flex-direction: column; align-items: flex-end; }
+.stat b { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.1; }
+.stat span { font-size: .75rem; color: var(--muted); letter-spacing: .1em; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.card h2 { font-family: var(--font-display); font-size: 1.1rem; margin: 0 0 14px; letter-spacing: .06em; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.full { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); letter-spacing: .05em; min-width: 0; }
+input[type=text], input[type=date], input[type=time], textarea {
+  font: inherit; font-size: 1rem; color: var(--ink); background: var(--field);
+  border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; min-width: 0;
+}
+textarea { resize: vertical; min-height: 60px; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 2px solid var(--moss); outline-offset: 2px; }
+.check { flex-direction: row; align-items: center; gap: 8px; font-size: .95rem; color: var(--ink); cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--shu); }
+.actions { display: flex; gap: 10px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; border-radius: 6px; padding: 8px 18px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+button.primary { background: var(--moss); border-color: var(--moss); color: var(--surface); font-weight: 700; }
+button.primary:disabled { opacity: .5; cursor: default; }
+button.small { padding: 4px 10px; font-size: .8rem; }
+button.danger { color: var(--shu); border-color: var(--shu); }
+.msg { font-size: .85rem; color: var(--muted); margin-right: auto; }
+.msg.err { color: var(--shu); }
+
+.toolbar { display: flex; gap: 10px; align-items: center; }
+.toolbar input { flex: 1; }
+
+.year { display: flex; flex-direction: column; gap: 10px; }
+.year h3 { font-family: var(--font-display); font-size: 1.05rem; margin: 0; display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.year h3 small { font-family: var(--font-body); font-size: .8rem; color: var(--muted); font-weight: 400; }
+.visit { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: start; padding: 12px 4px; border-bottom: 1px dashed var(--line); }
+.visit:last-child { border-bottom: none; }
+.when { font-variant-numeric: tabular-nums; line-height: 1.3; }
+.when .md { font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; display: block; }
+.when .tm { font-size: .8rem; color: var(--muted); }
+.body { min-width: 0; }
+.name { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+.place { font-size: .85rem; color: var(--muted); overflow-wrap: anywhere; }
+.note { font-size: .9rem; margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.seal { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 2px solid var(--shu); color: var(--shu); border-radius: 4px; font-family: var(--font-display); font-weight: 800; font-size: .7rem; line-height: 1.1; text-align: center; transform: rotate(-6deg); background: var(--shu-soft); }
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.row-actions { display: flex; gap: 6px; }
+.confirm { font-size: .8rem; color: var(--shu); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+
+.empty { text-align: center; padding: 40px 16px; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; }
+.empty b { display: block; font-family: var(--font-display); color: var(--ink); font-size: 1.1rem; margin-bottom: 6px; }
+.status { font-size: .85rem; color: var(--muted); text-align: center; }
+
+@media (max-width: 480px) {
+  form { grid-template-columns: 1fr; }
+  .visit { grid-template-columns: 64px 1fr; }
+  .side { grid-column: 2; flex-direction: row; justify-content: space-between; align-items: center; }
+  h1 { font-size: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span class="torii">⛩</span>参拝記録帳</h1>
+      <p class="sub">お参りした神社と日時を書き留めておく帳面</p>
+    </div>
+    <div class="stats" aria-label="集計">
+      <div class="stat"><b id="statTotal">0</b><span>参拝回数</span></div>
+      <div class="stat"><b id="statShrines">0</b><span>神社の数</span></div>
+      <div class="stat"><b id="statSeal">0</b><span>御朱印</span></div>
+    </div>
+  </header>
+
+  <section class="card" id="formCard">
+    <h2 id="formTitle">参拝を記録する</h2>
+    <form id="visitForm" autocomplete="off">
+      <label class="full">神社名
+        <input type="text" id="fName" required maxlength="80" placeholder="例：明治神宮">
+      </label>
+      <label class="full">場所（都道府県・市町村など）
+        <input type="text" id="fPlace" maxlength="80" placeholder="例：東京都渋谷区">
+      </label>
+      <label>日付
+        <input type="date" id="fDate" required>
+      </label>
+      <label>時刻
+        <input type="time" id="fTime">
+      </label>
+      <label class="full">メモ
+        <textarea id="fNote" maxlength="1000" placeholder="願い事、天気、一緒に行った人など"></textarea>
+      </label>
+      <label class="check full"><input type="checkbox" id="fSeal">御朱印をいただいた</label>
+      <div class="actions full">
+        <span class="msg" id="formMsg" role="status"></span>
+        <button type="button" id="cancelEdit" hidden>キャンセル</button>
+        <button type="submit" class="primary" id="saveBtn">記録する</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="神社名・場所・メモで絞り込み" aria-label="絞り込み">
+  </div>
+
+  <p class="status" id="status">記録を読み込んでいます…</p>
+  <div id="list"></div>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("visitForm");
+  let db = null, col = null, canWrite = true;
+  let visits = [];          // [{id, ...data}]
+  let editingId = null;
+  let confirmId = null;
+  let busy = false;
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function today() { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function nowTime() { const d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function wareki(y) {
+    if (y >= 2019) return "令和" + (y - 2018 === 1 ? "元" : y - 2018) + "年";
+    if (y >= 1989) return "平成" + (y - 1988 === 1 ? "元" : y - 1988) + "年";
+    return "昭和" + (y - 1925) + "年";
+  }
+  const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
+
+  function resetForm() {
+    form.reset();
+    $("fDate").value = today();
+    $("fTime").value = nowTime();
+    editingId = null;
+    $("formTitle").textContent = "参拝を記録する";
+    $("saveBtn").textContent = "記録する";
+    $("cancelEdit").hidden = true;
+  }
+
+  function setMsg(text, err) {
+    const m = $("formMsg");
+    m.textContent = text || "";
+    m.classList.toggle("err", !!err);
+  }
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function render() {
+    const q = $("search").value.trim().toLowerCase();
+    const sorted = visits.slice().sort((a, b) => ((b.date || "") + (b.time || "")).localeCompare((a.date || "") + (a.time || "")));
+    const shown = q ? sorted.filter(v => [v.name, v.place, v.note].some(s => (s || "").toLowerCase().includes(q))) : sorted;
+
+    $("statTotal").textContent = visits.length;
+    $("statShrines").textContent = new Set(visits.map(v => (v.name || "").trim())).size;
+    $("statSeal").textContent = visits.filter(v => v.goshuin).length;
+
+    const list = $("list");
+    list.replaceChildren();
+    if (!visits.length) {
+      const e = el("div", "empty");
+      e.append(el("b", null, "まだ記録がありません"));
+      e.append(document.createTextNode(canWrite ? "上のフォームに神社名と日時を入れて「記録する」を押すと、ここに年ごとに並びます。" : "記録が追加されると、ここに年ごとに並びます。"));
+      list.append(e);
+      return;
+    }
+    if (!shown.length) {
+      list.append(el("div", "empty", "条件に合う記録はありません。"));
+      return;
+    }
+    const groups = new Map();
+    shown.forEach(v => {
+      const y = (v.date || "").slice(0, 4) || "不明";
+      if (!groups.has(y)) groups.set(y, []);
+      groups.get(y).push(v);
+    });
+    const frag = document.createDocumentFragment();
+    groups.forEach((items, y) => {
+      const sec = el("section", "year");
+      const h = el("h3", null, y === "不明" ? "日付なし" : y + "年");
+      if (y !== "不明") h.append(el("small", null, wareki(+y) + "・" + items.length + "社"));
+      sec.append(h);
+      items.forEach(v => sec.append(renderVisit(v)));
+      frag.append(sec);
+    });
+    list.append(frag);
+  }
+
+  function renderVisit(v) {
+    const row = el("article", "visit");
+    const when = el("div", "when");
+    const [, m, d] = (v.date || "--").split("-");
+    let wd = "";
+    if (v.date) { const dt = new Date(v.date + "T00:00:00"); if (!isNaN(dt)) wd = "（" + WEEK[dt.getDay()] + "）"; }
+    when.append(el("span", "md", v.date ? (+m) + "/" + (+d) : "—"));
+    when.append(el("span", "tm", wd + (v.time ? " " + v.time : "")));
+    row.append(when);
+
+    const body = el("div", "body");
+    body.append(el("div", "name", v.name || "（名称なし）"));
+    if (v.place) body.append(el("div", "place", v.place));
+    if (v.note) body.append(el("div", "note", v.note));
+    row.append(body);
+
+    const side = el("div", "side");
+    if (v.goshuin) { const s = el("span", "seal", "御朱印"); s.title = "御朱印をいただいた"; side.append(s); }
+    if (canWrite) {
+      if (confirmId === v.id) {
+        const c = el("div", "confirm", "削除しますか？");
+        const yes = el("button", "small danger", "削除");
+        yes.type = "button";
+        yes.onclick = () => removeVisit(v.id);
+        const no = el("button", "small", "やめる");
+        no.type = "button";
+        no.onclick = () => { confirmId = null; render(); };
+        c.append(yes, no);
+        side.append(c);
+      } else {
+        const acts = el("div", "row-actions");
+        const ed = el("button", "small", "編集");
+        ed.type = "button";
+        ed.onclick = () => startEdit(v);
+        const del = el("button", "small", "削除");
+        del.type = "button";
+        del.onclick = () => { confirmId = v.id; render(); };
+        acts.append(ed, del);
+        side.append(acts);
+      }
+    }
+    row.append(side);
+    return row;
+  }
+
+  function startEdit(v) {
+    editingId = v.id;
+    $("fName").value = v.name || "";
+    $("fPlace").value = v.place || "";
+    $("fDate").value = v.date || "";
+    $("fTime").value = v.time || "";
+    $("fNote").value = v.note || "";
+    $("fSeal").checked = !!v.goshuin;
+    $("formTitle").textContent = "記録を編集する";
+    $("saveBtn").textContent = "更新する";
+    $("cancelEdit").hidden = false;
+    setMsg("");
+    $("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("fName").focus({ preventScroll: true });
+  }
+
+  async function removeVisit(id) {
+    if (!col) return;
+    try {
+      await col.doc(id).delete();
+      confirmId = null;
+      if (editingId === id) resetForm();
+      setMsg("削除しました");
+    } catch (e) {
+      setMsg("削除できませんでした。時間をおいてもう一度お試しください。", true);
+    }
+  }
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (busy) return;
+    if (!col) { setMsg("保存先に接続できていません。ページを開き直してください。", true); return; }
+    const data = {
+      name: $("fName").value.trim(),
+      place: $("fPlace").value.trim(),
+      date: $("fDate").value,
+      time: $("fTime").value,
+      note: $("fNote").value.trim(),
+      goshuin: $("fSeal").checked,
+      updatedAt: new Date().toISOString()
+    };
+    if (!data.name) { setMsg("神社名を入力してください。", true); return; }
+    if (!data.date) { setMsg("日付を入力してください。", true); return; }
+    busy = true; $("saveBtn").disabled = true;
+    const wasEdit = !!editingId;
+    try {
+      if (editingId) {
+        const prev = visits.find(v => v.id === editingId);
+        if (prev && prev.createdAt) data.createdAt = prev.createdAt;
+        await col.doc(editingId).set(data);
+      } else {
+        data.createdAt = data.updatedAt;
+        await col.add(data);
+      }
+      resetForm();
+      setMsg(wasEdit ? "更新しました" : "記録しました");
+    } catch (e) {
+      if (e && e.code === "invalid_argument") {
+        canWrite = false; applyWriteState();
+        setMsg("この帳面に書き込む権限がありません。", true);
+      } else if (e && e.code === "quota_exceeded") {
+        setMsg("保存できる件数の上限に達しました。古い記録を削除してください。", true);
+      } else {
+        setMsg("保存できませんでした。時間をおいてもう一度お試しください。", true);
+      }
+    } finally {
+      busy = false; $("saveBtn").disabled = false;
+    }
+  });
+
+  $("cancelEdit").addEventListener("click", () => { resetForm(); setMsg(""); });
+  $("search").addEventListener("input", render);
+
+  function applyWriteState() {
+    $("formCard").hidden = !canWrite;
+    render();
+  }
+
+  resetForm();
+  render();
+
+  (async function init() {
+    db = await window.claude?.use?.("db");
+    if (!db) {
+      $("status").textContent = "保存先に接続できないため、記録を表示・保存できません。サインインしてから開き直してください。";
+      $("saveBtn").disabled = true;
+      return;
+    }
+    col = db.collection("visits");
+    try {
+      const user = await window.claude.use("user");
+      if (user) {
+        const owner = await user.isOwner();
+        const can = await user.can("data.write");
+        if (!owner && can === false) { canWrite = false; applyWriteState(); }
+      }
+    } catch (e) {}
+
+    let timer = setTimeout(() => {
+      $("status").textContent = visits.length ? "最新の記録を確認できていません。表示が古い可能性があります。" : "記録の読み込みに時間がかかっています…";
+    }, 10000);
+    col.onSnapshot((snap) => {
+      visits = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+      if (confirmId && !visits.some(v => v.id === confirmId)) confirmId = null;
+      if (!snap.metadata.fromCache) {
+        clearTimeout(timer);
+        $("status").hidden = true;
+      }
+      render();
+    }, (err) => {
+      clearTimeout(timer);
+      $("status").hidden = false;
+      $("status").textContent = "記録を読み込めませんでした。ページを開き直してください。";
+    });
+  })();
+})();
+</script>
