@@ -61,11 +61,52 @@ ol b{font-size:18px;line-height:1.3}ol i{font-style:normal;color:var(--red);font
 ol .km{font-weight:700;font-size:20px;text-align:right;white-space:nowrap}
 ol .km{grid-column:3}ol small{grid-column:2;font-size:14px;color:var(--sub)}ol a{color:var(--red);font-size:15px;padding:8px 0;text-align:right}
 .more{display:flex;flex-wrap:wrap;gap:8px}
+ol .acts{grid-column:3;display:flex;gap:12px;align-items:center;justify-content:flex-end}
+.btn{border:1.5px solid var(--red);background:none;color:var(--red);padding:0 14px}
+.btn.p{background:var(--red);border-color:var(--red);color:var(--bg);font-weight:700}
+ol .acts .btn,.vl .btn{min-height:36px;padding:0 10px;font-size:14px}
+#visits{padding:24px 0 32px;border-top:1px solid var(--line)}
+.vstat{display:flex;gap:8px 22px;flex-wrap:wrap;margin:0 0 14px;color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
+.vstat b{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:26px;color:var(--ink);margin-right:4px}
+#vf{display:grid;gap:10px 14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end;padding:16px;border:1.5px solid var(--line);border-radius:8px}
+#vf .w{grid-column:1/-1}
+#vf textarea{width:100%;font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:1.5px solid var(--dot);background:var(--bg);border-radius:6px;min-height:64px;resize:vertical;color:inherit}
+#vf .ck{display:flex;align-items:center;gap:8px;font-weight:400;cursor:pointer}
+#vf .ck input{width:22px;height:22px;min-height:22px;accent-color:var(--red)}
+.vb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.vb .m{margin-right:auto;color:var(--sub);font-size:14px}.vb .m.e{color:var(--red)}
+.vy h3{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:20px;margin:22px 0 0;padding-bottom:6px;border-bottom:1.5px solid var(--ink);display:flex;gap:10px;align-items:baseline}
+.vy h3 small{font:400 14px "Zen Kaku Gothic New",sans-serif;color:var(--sub)}
+.vl{list-style:none;margin:0;padding:0}
+.vl li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.vl .dt{font-variant-numeric:tabular-nums;line-height:1.3}.vl .dt b{display:block;font-family:"Shippori Mincho",serif;font-size:20px}.vl .dt span{font-size:13px;color:var(--sub)}
+.vl .nm{font-weight:700;font-size:17px;overflow-wrap:anywhere}.vl .sm{font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+.vl .mm{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.vl .sd{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.vl .ac{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.vl .cf{font-size:14px;color:var(--red)}
+.seal{width:40px;height:40px;border:2px solid var(--red);color:var(--red);border-radius:4px;display:grid;place-items:center;font:700 11px/1.1 "Shippori Mincho",serif;text-align:center;transform:rotate(-6deg)}
+.ve{padding:28px 16px;text-align:center;color:var(--sub);border:1.5px dashed var(--line);border-radius:8px;margin-top:16px}
+@media(max-width:480px){.vl li{grid-template-columns:56px minmax(0,1fr)}.vl .sd{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center}}
 footer{background:var(--band);color:#fff;font-size:14px;padding:20px 0}footer p{margin:0 0 8px;max-width:70ch}
 </style>
 <section id="res"><div class="in"><h2 id="rt"></h2><p class="n" id="os" role="status" hidden></p><ol id="ls"></ol>
 <h2 style="margin-top:28px">地元の神社をGoogleマップで探す</h2>
 <p class="n" style="margin-bottom:10px">選んだ方角へ進んだ地点を中心に「神社」を検索します。</p><div class="more" id="gm"></div></div></section>
+<section id="visits"><div class="in"><h2>参拝の記録</h2>
+<p class="n" style="margin:0 0 12px">お参りした神社と日時を残せます。上の一覧で「記録」を押すと、神社名と出発地からの方角が入ります。記録はこのブラウザの中だけに保存されます。</p>
+<div class="vstat" id="vst"></div>
+<form id="vf" autocomplete="off">
+<label class="w">神社名<input id="vn" required maxlength="80" placeholder="例：明治神宮"></label>
+<label class="w">場所<input id="va" maxlength="80" placeholder="例：東京都渋谷区"></label>
+<label>日付<input id="vd" type="date" required></label>
+<label>時刻<input id="vt" type="time"></label>
+<label class="w">メモ<textarea id="vmemo" maxlength="1000" placeholder="願い事、天気、一緒に行った人など"></textarea></label>
+<label class="ck w"><input id="vseal" type="checkbox">御朱印をいただいた</label>
+<div class="vb w"><span class="m" id="vm" role="status"></span><button type="button" class="btn" id="vcx" hidden>キャンセル</button><button class="btn p" id="vsb">記録する</button></div>
+</form>
+<div id="vls"></div>
+<div class="vb" style="margin-top:16px"><span class="m">スマホの機種変更やブラウザを変える前に書き出しておくと、読み込んで元に戻せます。</span><button type="button" class="btn" id="vex">書き出す</button><button type="button" class="btn" id="vim">読み込む</button><input type="file" id="vfile" accept="application/json,.json" hidden></div>
+</div></section>
 <footer><div class="in"><p id="note"></p><p>方角は真北を基準に、出発地から見た最短方向で計算しています。恵方の切り替わりは元日とする場合と立春とする場合があります。</p>
 <p>地図：dataofjapan/land（地球地図日本・国土地理院）を加工。市区町村・町名の位置：Geolonia 住所データ（CC BY 4.0）を加工。<span id="cr"></span></p></div></footer>
 <script>
@@ -134,7 +175,7 @@ function upd(){const h=half();
  $('eho').setAttribute('aria-pressed',eho);$('d8').setAttribute('aria-pressed',!eho&&div===8);$('d16').setAttribute('aria-pressed',!eho&&div===16);$('cmp').setAttribute('aria-pressed',live);
  for(const b of $('rg').children)b.setAttribute('aria-pressed',+b.value===range);
  $('rt').textContent=LIST.length?`${nm(dir)}にある神社`:`${nm(dir)}には収録した神社がありません`;
- $('ls').replaceChildren(...LIST.map(s=>{const l=el('li');l.append(el('i',s.n),el('b',s.name),el('span',fk(s.k)+'km','km'),el('small',`${s.ad?s.ad+'　':''}${nm(s.b)} ${Math.round(s.b)%360}°${s.k>range?'（地図の範囲外）':''}`),lnk('地図','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.osm?s.la+','+s.lo:s.name.replace(/（.*/,'')+' '+s.ad)));l.lastChild.setAttribute('aria-label',s.name+'をGoogleマップで開く');return l}));
+ $('ls').replaceChildren(...LIST.map(s=>{const l=el('li');l.append(el('i',s.n),el('b',s.name),el('span',fk(s.k)+'km','km'),el('small',`${s.ad?s.ad+'　':''}${nm(s.b)} ${Math.round(s.b)%360}°${s.k>range?'（地図の範囲外）':''}`),acts(s));return l}));
  $('gm').replaceChildren(...[2,5,10,20,50].map(k=>{const[a,b]=dest(k,dir);return lnk(`${nm(dir)}へ約${k}km`,`https://www.google.com/maps/search/${encodeURIComponent('神社')}/@${a.toFixed(5)},${b.toFixed(5)},${k<4?15:k<20?14:13}z`)}));
  store.set({O,div,dir,range,ey:eho?yr:0});later()}
 const pick=d=>{live=false;eho=false;const s=360/div;dir=mod(Math.round(d/s)*s);upd()};
@@ -180,6 +221,56 @@ else{$('gps').hidden=false;$('note').textContent=`全国の主要な神社${base
    got=0;live=true;upd();$('cs').textContent='スマホを水平に持ち、調べたい方向へ向けてください。もう一度押すと固定します。';setTimeout(()=>{if(!got&&live){live=false;upd();$('cs').textContent='この端末では方位センサーを使えません。地図をなぞって選んでください。'}},2500)}}}
 const ro=new ResizeObserver(()=>{const w=cv.clientWidth;if(w&&w!==W){W=w;cv.width=cv.height=w*(devicePixelRatio||1);path=null;later()}});ro.observe(cv);
 const mo=new MutationObserver(later);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',later);document.fonts?.ready.then(later);
+// 参拝の記録（このブラウザの localStorage に保存）
+function acts(s){const w=el('span',null,'acts'),b=el('button','記録','btn');b.type='button';b.setAttribute('aria-label',s.name+'の参拝を記録');b.onclick=()=>recFrom(s);
+ const a=lnk('地図','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.osm?s.la+','+s.lo:s.name.replace(/（.*/,'')+' '+s.ad));a.setAttribute('aria-label',s.name+'をGoogleマップで開く');w.append(b,a);return w}
+const VK='hougaku-visits',WK='日月火水木金土';
+const vload=()=>{try{const a=JSON.parse(localStorage.getItem(VK)||'[]');return Array.isArray(a)?a:[]}catch{return[]}};
+const vsave=()=>{try{localStorage.setItem(VK,JSON.stringify(V));return true}catch{return false}};
+let V=vload(),vEdit=null,vDel=null,vSrc=null;
+const p2=n=>String(n).padStart(2,'0');
+const vNow=()=>{const d=new Date();return[`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,`${p2(d.getHours())}:${p2(d.getMinutes())}`]};
+const wareki=y=>y>=2019?'令和'+(y===2019?'元':y-2018)+'年':y>=1989?'平成'+(y===1989?'元':y-1988)+'年':'';
+const vmsg=(t,e)=>{$('vm').textContent=t||'';$('vm').classList.toggle('e',!!e)};
+function vReset(){$('vf').reset();[$('vd').value,$('vt').value]=vNow();vEdit=null;vSrc=null;$('vsb').textContent='記録する';$('vcx').hidden=true}
+function recFrom(s){vReset();$('vn').value=s.name;$('va').value=s.ad||'';vSrc={o:O.name,d:nm(s.b),k:String(fk(s.k)),name:s.name};vmsg(s.name+'を入れました。日時を確かめて「記録する」を押してください。');$('visits').scrollIntoView();$('vn').focus({preventScroll:true})}
+function vStart(r){vEdit=r.id;vSrc=null;$('vn').value=r.name||'';$('va').value=r.ad||'';$('vd').value=r.date||'';$('vt').value=r.time||'';$('vmemo').value=r.memo||'';$('vseal').checked=!!r.seal;
+ $('vsb').textContent='更新する';$('vcx').hidden=false;vmsg('記録を編集しています。');$('vf').scrollIntoView();$('vn').focus({preventScroll:true})}
+function vRender(){
+ const st=$('vst');st.replaceChildren();
+ for(const[n,t]of[[V.length,'回参拝'],[new Set(V.map(r=>r.name)).size,'社'],[V.filter(r=>r.seal).length,'枚の御朱印']]){const s=el('span');s.append(el('b',String(n)),t);st.append(s)}
+ const box=$('vls');box.replaceChildren();
+ if(!V.length){const e=el('div',null,'ve');e.append(el('b','まだ記録がありません'),el('br'),'フォームに神社名と日時を入れて「記録する」を押すと、ここに年ごとに並びます。');box.append(e);return}
+ const g=new Map();V.slice().sort((a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||''))).forEach(r=>{const y=(r.date||'').slice(0,4)||'日付なし';g.has(y)||g.set(y,[]);g.get(y).push(r)});
+ g.forEach((rs,y)=>{const sec=el('section',null,'vy'),h=el('h3',/^\d{4}$/.test(y)?y+'年':y);if(/^\d{4}$/.test(y))h.append(el('small',[wareki(+y),rs.length+'件'].filter(Boolean).join('・')));
+  const ul=el('ul',null,'vl');rs.forEach(r=>ul.append(vItem(r)));sec.append(h,ul);box.append(sec)})}
+function vItem(r){const li=el('li'),dt=el('div',null,'dt'),[,m,d]=(r.date||'--').split('-'),wd=r.date&&!isNaN(new Date(r.date+'T00:00'))?'（'+WK[new Date(r.date+'T00:00').getDay()]+'）':'';
+ dt.append(el('b',r.date?(+m)+'/'+(+d):'—'),el('span',wd+(r.time?' '+r.time:'')));
+ const bd=el('div');bd.append(el('div',r.name||'（名称なし）','nm'));if(r.ad)bd.append(el('div',r.ad,'sm'));
+ if(r.from&&r.from.o)bd.append(el('div',`${r.from.o}から ${r.from.d} ${r.from.k}km`,'sm'));if(r.memo)bd.append(el('div',r.memo,'mm'));
+ const sd=el('div',null,'sd');if(r.seal){const s=el('span','御朱印','seal');s.title='御朱印をいただいた';sd.append(s)}
+ const ac=el('div',null,'ac');
+ if(vDel===r.id){const y=el('button','削除する','btn'),n=el('button','やめる','btn');y.type=n.type='button';y.onclick=()=>{const keep=V;V=V.filter(x=>x.id!==r.id);vDel=null;if(!vsave()){V=keep;vmsg('削除できませんでした。',1)}else{if(vEdit===r.id)vReset();vmsg('削除しました。')}vRender()};n.onclick=()=>{vDel=null;vRender()};ac.append(el('span','削除しますか？','cf'),y,n)}
+ else{const e=el('button','編集','btn'),x=el('button','削除','btn');e.type=x.type='button';e.setAttribute('aria-label',(r.name||'')+'の記録を編集');x.setAttribute('aria-label',(r.name||'')+'の記録を削除');e.onclick=()=>vStart(r);x.onclick=()=>{vDel=r.id;vRender()};ac.append(e,x)}
+ sd.append(ac);li.append(dt,bd,sd);return li}
+$('vf').onsubmit=e=>{e.preventDefault();const r={id:vEdit||Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:$('vn').value.trim(),ad:$('va').value.trim(),date:$('vd').value,time:$('vt').value,memo:$('vmemo').value.trim(),seal:$('vseal').checked};
+ if(!r.name){vmsg('神社名を入力してください。',1);$('vn').focus();return}if(!r.date){vmsg('日付を入力してください。',1);$('vd').focus();return}
+ const old=V.find(x=>x.id===vEdit);if(old&&old.from)r.from=old.from;else if(!old&&vSrc&&vSrc.name===r.name)r.from={o:vSrc.o,d:vSrc.d,k:vSrc.k};
+ const keep=V;V=old?V.map(x=>x.id===old.id?r:x):[...V,r];
+ if(!vsave()){V=keep;vmsg('このブラウザに保存できませんでした。プライベートモードでは保存できないことがあります。',1);return}
+ vReset();vmsg(old?'更新しました。':'記録しました。');vRender()};
+$('vcx').onclick=()=>{vReset();vmsg('')};
+$('vex').onclick=()=>{if(!V.length){vmsg('書き出す記録がまだありません。',1);return}const[d]=vNow(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(V,null,1)],{type:'application/json'}));a.download='sanpai-'+d.replace(/-/g,'')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);vmsg(V.length+'件を書き出しました。')};
+$('vim').onclick=()=>$('vfile').click();
+$('vfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;const ids=new Set(V.map(r=>r.id)),add=[];
+  for(const x of a){if(!x||typeof x.name!=='string'||typeof x.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.date))continue;const id=typeof x.id==='string'&&x.id?x.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(ids.has(id))continue;ids.add(id);
+   const r={id,name:x.name.slice(0,80),ad:String(x.ad||'').slice(0,80),date:x.date,time:/^\d{2}:\d{2}$/.test(x.time)?x.time:'',memo:String(x.memo||'').slice(0,1000),seal:!!x.seal};
+   if(x.from&&typeof x.from.o==='string')r.from={o:x.from.o.slice(0,80),d:String(x.from.d||''),k:String(x.from.k||'')};add.push(r)}
+  const keep=V;V=[...V,...add];if(!vsave()){V=keep;vmsg('このブラウザに保存できませんでした。',1);return}vmsg(add.length?add.length+'件を読み込みました。':'新しい記録はありませんでした。');vRender()}
+ catch{vmsg('読み込めませんでした。「書き出す」で作ったファイルを選んでください。',1)}};
+addEventListener('storage',e=>{if(e.key===VK){V=vload();vRender()}});
+vReset();vRender();
 measure();upd();near();loadT();
 }
 </script></body></html>
