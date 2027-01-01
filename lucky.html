@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今月のラッキーナンバーと方位</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c3321c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1210);--ink:light-dark(#1d1512,#f6ece8);--sub:light-dark(#63534d,#c3aea6);--line:light-dark(#e3d8d3,#46332d);--red:light-dark(#c3321c,#ff8468);--band:light-dark(#c3321c,#6e1c10);--dot:light-dark(#8b7a73,#c3aea6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+h1,h2,.big,#grid b{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:700;line-height:1.2;margin:0}
+button,input,textarea{font:inherit;font-size:16px;min-height:44px;border-radius:6px;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:640px;margin:auto;padding:0 16px}
+header{background:var(--band);color:#fff;padding:14px 0 20px}
+header a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+h1{font-size:27px;text-wrap:balance}h2{font-size:22px;margin-bottom:8px}
+section{padding:22px 0;border-bottom:1px solid var(--line)}
+.mo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}.mo h2{margin:0}
+.btn{border:1.5px solid var(--red);background:none;color:var(--red);padding:0 14px}
+.btn.p{background:var(--red);color:var(--bg);font-weight:700}
+#card{border:1.5px solid var(--line);border-radius:8px;padding:16px}
+#card p{margin:0}#card .k{color:var(--sub);font-size:14px}#card .big{font-size:34px;margin-bottom:12px;overflow-wrap:anywhere}
+#card .mm{white-space:pre-wrap;overflow-wrap:anywhere}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+form{display:grid;gap:14px}label,legend{font-size:15px;font-weight:700}label{display:grid;gap:4px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:6px}
+input,textarea{width:100%;padding:8px 12px;border:1.5px solid var(--dot);background:var(--bg);font-weight:400}textarea{min-height:72px;resize:vertical}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:360px}
+#grid button{min-height:56px;border:1.5px solid var(--dot);background:none}#grid b{font-size:20px}
+#grid button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
+#grid span{display:grid;place-items:center;color:var(--sub);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.n{color:var(--sub);font-size:14px;margin:8px 0 0}#msg{margin:0;min-height:1.5em;font-size:15px}
+ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line)}li a{color:var(--red);display:block;padding:11px 0;font-weight:700}li small{display:block;color:var(--sub);font-weight:400;font-size:14px}
+</style></head><body>
+<header><div class="in"><a href="hougaku-jinja.html">← 方角と神社へ戻る</a><h1>今月のラッキーナンバーと方位</h1></div></header>
+<main class="in">
+<section><div class="mo"><button type="button" class="btn" id="mp">前の月</button><h2 id="mt" aria-live="polite"></h2><button type="button" class="btn" id="mn">次の月</button></div>
+<div id="card"></div></section>
+<section><h2 id="ft"></h2>
+<form id="f" autocomplete="off">
+<label>ラッキーナンバー<input id="num" maxlength="40" placeholder="例：1・2・3"></label>
+<fieldset><legend>ラッキー方位（いくつでも選べます）</legend><div id="grid"></div></fieldset>
+<label>メモ<textarea id="memo" maxlength="300" placeholder="気になったことなど"></textarea></label>
+<div class="row"><button class="btn p">保存する</button><button type="button" class="btn" id="del">この月を消す</button></div>
+<p id="msg" role="status"></p></form>
+<p class="n">書き込んだ内容は、このブラウザの中だけに保存されます。ほかの人には見えません。</p></section>
+<section><h2>おすすめ動画</h2>
+<p style="margin:0 0 10px">その月の注目の数字や漢字、気をつけたい日、ラッキーフードなどを話している、月ごとの占い動画です。見て気になった数字や方位を、上の欄に書き込めます。</p>
+<ul><li><a id="yt" target="_blank" rel="noopener"></a></li></ul>
+<p class="n">押すとYouTubeが開き、上で選んだ月の動画が並びます。このアプリは個人が作ったもので、動画の発信元とは関係ありません。方位が出てこない月もあります。</p></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),KEY='hougaku-lucky',D8='北,北東,東,南東,南,南西,西,北西'.split(',');
+// 保存の形: {"2027-01":{num:"",dir:[0〜7],memo:""}}（0=北から右回り）
+const load=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'{}');return a&&typeof a==='object'&&!Array.isArray(a)?a:{}}catch{return{}}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch{return false}};
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+let tod=ym(new Date()),cur=tod,sel=new Set(),dirty=false;
+const label=k=>{const[y,m]=k.split('-');return`${y}年${+m}月`};
+const rec=k=>{const r=load()[k];return r&&typeof r==='object'?{num:String(r.num||''),dir:(Array.isArray(r.dir)?r.dir:[]).filter(i=>D8[i]),memo:String(r.memo||'')}:null};
+function card(){const r=rec(cur),c=$('card');c.replaceChildren();$('del').hidden=!r;
+ if(!r){c.append(el('p','まだ書き込みがありません。占いで見た数字と方位を、下に書き込んでください。'));return}
+ c.append(el('p','ラッキーナンバー','k'),el('p',r.num||'―','big'),el('p','ラッキー方位','k'),el('p',r.dir.map(i=>D8[i]).join('・')||'―','big'));
+ if(r.memo)c.append(el('p',r.memo,'mm'));
+ if(r.dir.length){const g=el('div',null,'go');for(const i of r.dir){const b=el('button',D8[i]+'の神社を探す','btn p');b.type='button';b.onclick=()=>{location.href='hougaku-jinja.html#houi='+i};g.append(b)}c.append(g)}}
+const grid=()=>{for(const b of $('grid').querySelectorAll('button'))b.setAttribute('aria-pressed',sel.has(+b.value))};
+function show(){const r=rec(cur);$('mt').textContent=label(cur);$('yt').textContent=label(cur)+'の動画をYouTubeで見る';$('yt').href='https://www.youtube.com/channel/UCL6F7R0unHipZwsXJ3hVHzg/search?query='+encodeURIComponent(label(cur)+' 予言');
+ $('ft').textContent=`${+cur.slice(5)}月の分を書き込む`;
+ $('num').value=r?r.num:'';$('memo').value=r?r.memo:'';sel=new Set(r?r.dir:[]);dirty=false;grid();card()}
+for(const i of[7,0,1,6,-1,2,5,4,3]){if(i<0){$('grid').append(el('span','上が北'));continue}
+ const b=el('button');b.type='button';b.value=i;b.append(el('b',D8[i]));b.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);dirty=true;grid()};$('grid').append(b)}
+$('num').oninput=$('memo').oninput=()=>{dirty=true};
+const move=k=>{if(dirty&&!put())return;const[y,m]=cur.split('-').map(Number);cur=ym(new Date(y,m-1+k,1));$('msg').textContent='';show()};
+// 書きかけのまま月を移っても消えないよう、移る前に保存する
+function put(){const a=load(),r={num:$('num').value.trim(),dir:[...sel].sort(),memo:$('memo').value.trim()};
+ if(r.num||r.dir.length||r.memo)a[cur]=r;else delete a[cur];
+ if(!save(a)){$('msg').textContent='このブラウザに保存できませんでした。プライベートモードでは保存できないことがあります。';return false}dirty=false;return true}
+$('mp').onclick=()=>move(-1);$('mn').onclick=()=>move(1);
+$('f').onsubmit=e=>{e.preventDefault();const any=$('num').value.trim()||sel.size||$('memo').value.trim();
+ if(!any&&!rec(cur)){$('msg').textContent='数字か方位を入れてください。';return}
+ if(put()){show();$('msg').textContent='保存しました。'}};
+let arm=0;$('del').onclick=()=>{if(!arm){arm=setTimeout(()=>{arm=0;$('del').textContent='この月を消す'},4000);$('del').textContent='もう一度押すと消えます';return}
+ clearTimeout(arm);arm=0;$('del').textContent='この月を消す';const a=load();delete a[cur];if(save(a)){show();$('msg').textContent='消しました。'}};
+// 開いたまま月が変わったら、新しい月に切り替える（書きかけのときは動かさない）
+document.addEventListener('visibilitychange',()=>{const t=ym(new Date());if(document.hidden||t===tod)return;const same=cur===tod;tod=t;if(same&&!dirty){cur=t;show()}});
+addEventListener('storage',e=>{if(e.key===KEY&&!dirty)show()});
+show();
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
