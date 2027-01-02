@@ -43,7 +43,7 @@ header button[aria-pressed=true],header .main{background:#fff;color:#a82612;bord
 <canvas id="map" role="img" aria-label="現在地を中心にした方位地図。なぞると方角が変わります"></canvas>
 <div>
 <div class="now" aria-live="polite"><span id="dn"></span><span id="dg"></span></div>
-<div class="row"><button id="prev" aria-label="左回りに一つ隣の方角">← 左回り</button><button id="next" aria-label="右回りに一つ隣の方角">右回り →</button><button id="eho"></button><button type="button" id="kj">今日の吉方位を見る</button><button type="button" id="lk" hidden>今月のラッキーナンバーと方位 →</button><button type="button" id="sk" hidden>神棚と参拝の作法 →</button></div>
+<div class="row"><button id="prev" aria-label="左回りに一つ隣の方角">← 左回り</button><button id="next" aria-label="右回りに一つ隣の方角">右回り →</button><button id="eho"></button><button type="button" id="kj">今日の吉方位を見る</button><button type="button" id="lk" hidden>今月のラッキーナンバーと方位 →</button><button type="button" id="sk" hidden>神棚と参拝の作法 →</button><button type="button" id="uk" hidden>氏神さまを調べる →</button></div>
 <div class="row"><button id="d8">8方位</button><button id="d16">16方位</button><button id="cmp" hidden>スマホの向きに合わせる</button></div>
 <div class="rg" id="rg" role="group" aria-label="地図の範囲"></div>
 <p class="st" id="cs" role="status">地図をなぞるか、ボタンで方角を選べます。</p>
@@ -504,7 +504,7 @@ addEventListener('pageshow',e=>{if(!e.persisted)return;try{const b=JSON.parse(lo
 document.addEventListener('visibilitychange',()=>{const t=iso(now());if(document.hidden||t===tod)return;const same=cur===tod;tod=t;if(same&&t>=MIN&&t<=MAX)cur=t;show()});
 show();
 // 「今月のラッキーナンバーと方位」のページとの行き来（#houi=0〜7、0=北から右回り）
-if(!framed){$('lk').hidden=false;$('lk').onclick=()=>{location.href='lucky.html'};$('sk').hidden=false;$('sk').onclick=()=>{location.href='sahou.html'}}
+if(!framed){$('lk').hidden=false;$('lk').onclick=()=>{location.href='lucky.html'};$('sk').hidden=false;$('sk').onclick=()=>{location.href='sahou.html'};$('uk').hidden=false;$('uk').onclick=()=>{location.href='ujigami.html'}}
 const hm=/^#houi=([0-7])$/.exec(location.hash);if(hm){history.replaceState(null,'',location.pathname+location.search);requestAnimationFrame(()=>go(+hm[1]))}}
 measure();upd();near();loadT();
 }
