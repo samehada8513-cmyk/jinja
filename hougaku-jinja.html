@@ -39,7 +39,7 @@ header button[aria-pressed=true],header .main{background:#fff;color:#a82612;bord
 @media(min-width:680px){.top{grid-template-columns:1.1fr 1fr;align-items:center}.hd{grid-column:1/-1}}
 </style>
 <header><div class="in top">
-<div class="hd"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#c3321c"/><circle cx="256" cy="256" r="196" fill="none" stroke="#fff" stroke-width="10"/><g stroke="#fff" stroke-linecap="round"><g stroke-width="12"><line x1="256" y1="60" x2="256" y2="28" transform="rotate(90 256 256)"/><line x1="256" y1="60" x2="256" y2="28" transform="rotate(180 256 256)"/><line x1="256" y1="60" x2="256" y2="28" transform="rotate(270 256 256)"/></g><g stroke-width="7"><line x1="256" y1="60" x2="256" y2="40" transform="rotate(45 256 256)"/><line x1="256" y1="60" x2="256" y2="40" transform="rotate(135 256 256)"/><line x1="256" y1="60" x2="256" y2="40" transform="rotate(225 256 256)"/><line x1="256" y1="60" x2="256" y2="40" transform="rotate(315 256 256)"/></g></g><path d="M256 14 L278 58 L234 58 Z" fill="#fff"/><g fill="#fff"><path d="M118 150 Q256 182 394 150 L388 184 Q256 208 124 184 Z"/><rect x="150" y="196" width="212" height="18" rx="2"/><rect x="245" y="212" width="22" height="34"/><rect x="160" y="244" width="192" height="22" rx="2"/><path d="M186 212 L214 212 L210 372 L178 372 Z"/><path d="M298 212 L326 212 L334 372 L302 372 Z"/></g></svg>方角と神社</h1><button id="pl" type="button"></button><button id="tolog" type="button">参拝記録帳 →</button><button id="gps" class="main" hidden>現在地を取得する</button></div>
+<div class="hd"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#c3321c"/><circle cx="256" cy="256" r="196" fill="none" stroke="#fff" stroke-width="10"/><g stroke="#fff" stroke-linecap="round"><g stroke-width="12"><line x1="256" y1="60" x2="256" y2="28" transform="rotate(90 256 256)"/><line x1="256" y1="60" x2="256" y2="28" transform="rotate(180 256 256)"/><line x1="256" y1="60" x2="256" y2="28" transform="rotate(270 256 256)"/></g><g stroke-width="7"><line x1="256" y1="60" x2="256" y2="40" transform="rotate(45 256 256)"/><line x1="256" y1="60" x2="256" y2="40" transform="rotate(135 256 256)"/><line x1="256" y1="60" x2="256" y2="40" transform="rotate(225 256 256)"/><line x1="256" y1="60" x2="256" y2="40" transform="rotate(315 256 256)"/></g></g><path d="M256 14 L278 58 L234 58 Z" fill="#fff"/><g fill="#fff"><path d="M118 150 Q256 182 394 150 L388 184 Q256 208 124 184 Z"/><rect x="150" y="196" width="212" height="18" rx="2"/><rect x="245" y="212" width="22" height="34"/><rect x="160" y="244" width="192" height="22" rx="2"/><path d="M186 212 L214 212 L210 372 L178 372 Z"/><path d="M298 212 L326 212 L334 372 L302 372 Z"/></g></svg>方角と神社</h1><button id="pl" type="button"></button><button id="tolog" type="button">参拝記録帳 →</button><button id="togo" type="button" hidden>御朱印コレクション →</button><button id="gps" class="main" hidden>現在地を取得する</button></div>
 <canvas id="map" role="img" aria-label="現在地を中心にした方位地図。なぞると方角が変わります"></canvas>
 <div>
 <div class="now" aria-live="polite"><span id="dn"></span><span id="dg"></span></div>
@@ -127,6 +127,24 @@ ol .acts .btn,.vl .btn{min-height:36px;padding:0 10px;font-size:14px}
 .ve{padding:28px 16px;text-align:center;color:var(--sub);border:1.5px dashed var(--line);border-radius:8px;margin-top:16px}
 ol .done{display:inline-block;margin-left:4px;padding:0 8px;border:1.5px solid var(--red);border-radius:999px;color:var(--red);font-size:12px;font-weight:700;line-height:1.6;vertical-align:2px;white-space:nowrap}
 .vwarn{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:12px 14px;border:1.5px solid var(--red);border-radius:8px;font-size:14px}.vwarn span{flex:1 1 240px}
+.vph{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.vph button{position:relative;padding:0;border:1px solid var(--line);background:none;width:72px;height:72px;min-height:0;overflow:hidden}
+.vph img{width:100%;height:100%;object-fit:cover;display:block}
+.vph span{position:absolute;inset:auto 0 0;background:#000b;color:#fff;font-size:12px;line-height:22px}
+#vpb{display:grid;gap:4px;justify-items:start}#vpb .n{margin:0}
+#visits .in>.m{color:var(--sub);font-size:14px;display:block}#visits .in>.m.e{color:var(--red)}
+#vdl{margin:12px 0 0;text-align:right}#vdl a{display:inline-block;background:var(--red);color:var(--bg);font-weight:700;padding:11px 18px;border-radius:6px;text-decoration:none}
+.vtab{display:flex;gap:8px;margin:0 0 14px}.vtab button{flex:1;padding:0 8px}
+.gg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 12px}
+.gg button{display:grid;gap:6px;width:100%;padding:0;border:0;background:none;text-align:left;align-content:start}
+.gg .ph{aspect-ratio:3/4;width:100%;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--red);font-size:14px;font-weight:700;background:var(--bg)}
+.gg .ph.no{border:1.5px dashed var(--dot)}.gg img{width:100%;height:100%;object-fit:cover;display:block}
+.gg b{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.gg small{color:var(--sub);font-size:13px}
+#gv{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));border:0;background:#14100f;color:#fff}
+#gv[open]{display:flex;flex-direction:column;gap:10px}#gv::backdrop{background:#000}
+#gv img{flex:1 1 0;min-height:0;width:100%;object-fit:contain}
+#gv .cp{max-height:26vh;overflow:auto;overflow-wrap:anywhere}#gv .cp b{font-size:18px}#gv .cp p{margin:2px 0 0;font-size:14px;color:#e0d4cf;white-space:pre-wrap}
+#gv .bs{display:flex;flex-wrap:wrap;gap:8px}#gv .bs button{flex:1 1 auto;padding:0 12px;border:1.5px solid #ffffff99;background:none;color:#fff}#gv .bs button:disabled{opacity:.35}
 footer button{background:#fff;color:#a82612;border:0;padding:0 16px;font-weight:700}
 @media(max-width:480px){.vl li{grid-template-columns:56px minmax(0,1fr)}.vl .sd{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center}}
 footer{background:var(--band);color:#fff;font-size:14px;padding:20px 0}footer p{margin:0 0 8px;max-width:70ch}
@@ -137,6 +155,7 @@ footer{background:var(--band);color:#fff;font-size:14px;padding:20px 0}footer p{
 <section id="visits"><div class="in"><h2>参拝記録帳</h2>
 <p class="n" style="margin:0 0 12px">お参りした神社と日時を残せます。上の一覧で「記録」を押すと、神社名と出発地からの方角が入ります。記録はこのブラウザの中だけに保存されます。</p>
 <div class="vstat" id="vst"></div>
+<div class="vtab" id="vtab" role="group" aria-label="表示の切り替え" hidden><button type="button" class="btn" id="vt1">記録の一覧</button><button type="button" class="btn" id="vt2">御朱印コレクション</button></div>
 <form id="vf" autocomplete="off">
 <label class="w">神社名<input id="vn" required maxlength="80" placeholder="例：明治神宮"></label>
 <label class="w">場所<input id="va" maxlength="80" placeholder="例：東京都渋谷区"></label>
@@ -144,10 +163,17 @@ footer{background:var(--band);color:#fff;font-size:14px;padding:20px 0}footer p{
 <label>時刻<input id="vt" type="time"></label>
 <label class="w">メモ<textarea id="vmemo" maxlength="1000" placeholder="願い事、天気、一緒に行った人など"></textarea></label>
 <label class="ck w"><input id="vseal" type="checkbox">御朱印をいただいた</label>
+<div class="w" id="vpb" hidden><button type="button" class="btn" id="vpa">御朱印の写真を追加</button><input type="file" id="vpf" accept="image/*" multiple hidden><div class="vph" id="vpl"></div><p class="n">写真はこのブラウザの中だけに保存され、ほかの人には見えません。</p></div>
 <div class="vb w"><span class="m" id="vm" role="status"></span><button type="button" class="btn" id="vcx" hidden>キャンセル</button><button class="btn p" id="vsb">記録する</button></div>
 </form>
 <div id="vls"></div>
 <div class="vb" style="margin-top:16px"><span class="m">スマホの機種変更やブラウザを変える前に書き出しておくと、読み込んで元に戻せます。</span><button type="button" class="btn" id="vcp">コピー</button><button type="button" class="btn" id="vex">書き出す</button><button type="button" class="btn" id="vim">読み込む</button><input type="file" id="vfile" accept="application/json,.json" hidden></div>
+<p id="vdl" hidden></p>
+<div id="vpn" hidden><p class="n">「書き出す」には御朱印の写真も入ります。「コピー」は文字だけです。</p>
+<p class="n">ブラウザのデータを消したり、スマホを替えたりすると、記録も写真も消えます。iPhoneのSafariでは、しばらく開かないだけで消えることもあります。ときどき書き出して保存し、写真アプリの元の写真も残しておいてください。</p>
+<p class="n">ホーム画面に追加して使うと消えにくくなります。ただしホーム画面の版とSafariの版は記録が別々なので、先にSafariで書き出してから、ホーム画面の版で読み込んでください。</p></div>
+<input type="file" id="vpq" accept="image/*" multiple hidden>
+<dialog id="gv" aria-label="御朱印の写真"><img id="gi" alt=""><div class="cp" id="gc"></div><div class="bs"><button type="button" id="gp">← 前</button><button type="button" id="gn">次 →</button><button type="button" id="ge">編集</button><button type="button" id="gx">閉じる</button></div></dialog>
 </div></section>
 <footer><div class="in"><p><button type="button" id="inst" hidden>ホーム画面に追加する</button></p><p id="note"></p><p>方角は真北を基準に、出発地から見た最短方向で計算しています。恵方の切り替わりは元日とする場合と立春とする場合があります。</p>
 <p>地図：dataofjapan/land（地球地図日本・国土地理院）を加工。市区町村・町名の位置：Geolonia 住所データ（CC BY 4.0）を加工。主要な神社の位置：ウィキペディア・ウィキデータなどを参考に修正。<span id="cr"></span></p></div></footer>
@@ -282,21 +308,96 @@ function vCount(s){const a=VM.get(nrm(s.name));if(!a)return 0;let n=0;for(const 
 function nmEl(s){const b=el('b',s.name);if(s.vc)b.append(' ',el('span','参拝済'+(s.vc>1?' '+s.vc+'回':''),'done'));return b}
 const vChanged=()=>{vIndex();vRender();upd()};
 const persist=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch{}};
-function vWarn(box){const since=V.length-Math.min(vExpGet(),V.length);if(V.length<10||since<10)return;const w=el('div',null,'vwarn');
- w.append(el('span',`前回の書き出しから${since}件の記録が増えました。ブラウザのデータを消すと記録も消えるので、書き出して保存しておきましょう。`));
+function vWarn(box){const since=V.length-Math.min(vExpGet(),V.length);let pe=0;try{pe=+localStorage.getItem(PE)||0}catch{}const np=PH.filter(p=>p.t>pe).length,few=V.length<10||since<10;if(few&&np<5)return;const w=el('div',null,'vwarn');
+ w.append(el('span',`前回の書き出しから${[few?'':since+'件の記録',np?np+'枚の写真':''].filter(Boolean).join('と')}が増えました。ブラウザのデータを消すと記録も消えるので、書き出して保存しておきましょう。`));
  const b=el('button','今すぐ書き出す','btn p');b.type='button';b.onclick=()=>$('vex').click();w.append(b);box.append(w)}
+// 御朱印の写真（記録とは別に、このブラウザの IndexedDB「hougaku-photos」に保存。v が参拝記録の id）
+// 保管場所 t:{id,v,t:追加した時刻,b:一覧用の小さい写真} f:{id,b:大きい写真}
+const PK='hougaku-photos',PE='hougaku-photos-exp',nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let PH=[],phOK=false,vNew=[],vRm=new Set(),vBusy=false,vView=location.hash==='#goshuin'?1:0,dbp=null,phAdd=null,gL=[],gN=0,gU=null,gDel=false;
+const dbo=()=>dbp||(dbp=new Promise((ok,ng)=>{const q=indexedDB.open(PK,1);q.onupgradeneeded=()=>{q.result.createObjectStore('t',{keyPath:'id'});q.result.createObjectStore('f',{keyPath:'id'})};
+ q.onsuccess=()=>{const d=q.result;d.onclose=()=>{dbp=null};d.onversionchange=()=>{d.close();dbp=null};ok(d)};q.onerror=()=>ng(q.error)}).catch(e=>{dbp=null;throw e}));
+// iPhoneでは裏に回っている間に接続が切れることがあるので、失敗したら一度だけつなぎ直す
+async function dbx(mode,fn){for(let i=0;;i++)try{const d=await dbo();return await new Promise((ok,ng)=>{const t=d.transaction(['t','f'],mode),q=fn(t.objectStore('t'),t.objectStore('f'));t.oncomplete=()=>ok(q&&q.result);t.onabort=t.onerror=()=>ng(t.error)})}
+ catch(e){if(i||e&&e.name==='QuotaExceededError')throw e;dbp=null}}
+const jpg=b=>new Blob([b],{type:'image/jpeg'});
+const phSave=a=>dbx('readwrite',(t,f)=>{for(const p of a){t.put({id:p.id,v:p.v,t:p.t,b:p.b});f.put({id:p.id,b:p.f})}});
+const phDel=ids=>dbx('readwrite',(t,f)=>{for(const i of ids){t.delete(i);f.delete(i)}});
+const phPut=a=>{for(const p of a)PH.push({id:p.id,v:p.v,t:p.t,url:URL.createObjectURL(jpg(p.b))})};
+const phDrop=ids=>{PH=PH.filter(p=>{if(!ids.has(p.id))return true;URL.revokeObjectURL(p.url);return false})};
+const phOf=v=>PH.filter(p=>p.v===v).sort((a,b)=>a.t-b.t);
+async function phLoad(){try{const a=await dbx('readonly',t=>t.getAll());phDrop(new Set(PH.map(p=>p.id)));phPut(a);phOK=true}catch{phOK=false}
+ for(const i of['vpb','vtab','vpn'])$(i).hidden=!phOK;$('togo').hidden=!phOK;if(!phOK)vView=0;vPend();vRender()}
+// 長い辺を max までに縮めてJPEGにする。撮影場所などの付加情報はここで消える
+async function shrink(blob,max,q){const u=URL.createObjectURL(blob);try{const i=new Image;await new Promise((ok,ng)=>{i.onload=ok;i.onerror=()=>ng(new Error('image'));i.src=u});
+ const w=i.naturalWidth,h=i.naturalHeight,k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');if(!w||!h)throw new Error('image');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);
+ const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',q));c.width=c.height=0;if(!b)throw new Error('image');return await b.arrayBuffer()}finally{URL.revokeObjectURL(u)}}
+async function phMake(files,v){const out=[];let ng=0;for(const f of files){vmsg(`写真を準備しています… ${out.length+ng+1}/${files.length}`);
+ try{const big=await shrink(f,1600,.82);out.push({id:nid(),v,t:Date.now()+out.length,f:big,b:await shrink(jpg(big),480,.78)})}catch{ng++}}return[out,ng]}
+const vLock=b=>{vBusy=b;for(const i of['vsb','vpa','vcx','vex','vim'])$(i).disabled=b};
+const phErr=e=>e&&e.name==='QuotaExceededError'?'空き容量が足りないため、写真を保存できませんでした。':'写真を保存できませんでした。もう一度お試しください。';
+// 入力欄の下に並べる写真（保存済みのものと、これから保存するもの）
+function vPend(){const b=$('vpl');b.replaceChildren();const add=(u,t,l,f)=>{const x=el('button'),i=el('img');x.type='button';i.src=u;i.alt='';x.setAttribute('aria-label',l);x.append(i,el('span',t));x.onclick=()=>{if(!vBusy){f();vPend()}};b.append(x)};
+ if(vEdit)phOf(vEdit).forEach((p,n)=>vRm.has(p.id)?add(p.url,'元に戻す',`${n+1}枚目の写真を外すのをやめる`,()=>vRm.delete(p.id)):add(p.url,'外す',`${n+1}枚目の写真を外す`,()=>vRm.add(p.id)));
+ vNew.forEach((p,n)=>add(p.url,'取り消す',`追加する${n+1}枚目の写真を取り消す`,()=>{URL.revokeObjectURL(p.url);vNew=vNew.filter(x=>x!==p)}))}
+$('vpa').onclick=()=>$('vpf').click();
+$('vpf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||vBusy)return;vLock(true);
+ try{const[a,ng]=await phMake(fs,'');for(const p of a){p.url=URL.createObjectURL(jpg(p.b));vNew.push(p)}if(a.length)$('vseal').checked=true;
+  vmsg((a.length?`写真を${a.length}枚入れました。「${$('vsb').textContent}」を押すと保存されます。`:'')+(ng?`${ng}枚は読み込めませんでした。`:''),ng);vPend()}finally{vLock(false)}};
+// コレクションから、すでにある記録へ写真を足す
+$('vpq').onchange=async e=>{const fs=[...e.target.files],v=phAdd;e.target.value='';phAdd=null;if(!fs.length||!v||vBusy)return;vLock(true);
+ try{const[a,ng]=await phMake(fs,v);if(!V.some(r=>r.id===v))return;if(a.length){await phSave(a);phPut(a);persist()}vmsg((a.length?`写真を${a.length}枚保存しました。`:'')+(ng?`${ng}枚は読み込めませんでした。`:''),ng);vPend();vRender()}catch(x){vmsg(phErr(x),1)}finally{vLock(false)}};
+const byDate=(a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||''));
+const fmtD=r=>{const[y,m,d]=(r.date||'').split('-');return d?`${y}年${+m}月${+d}日`:''};
+// 写真を、参拝の新しい順に並べる。記録が見つからない写真は最後に置く
+function gList(){const o=[],has=new Set(V.map(r=>r.id));for(const r of V.slice().sort(byDate))for(const p of phOf(r.id))o.push({p,r});for(const p of PH)if(!has.has(p.v))o.push({p,r:null});return o}
+function gRender(box){const L=gList(),no=V.filter(r=>r.seal&&!PH.some(p=>p.v===r.id)).sort(byDate);
+ if(!L.length&&!no.length){const e=el('div',null,'ve');e.append(el('b','まだ写真がありません'),el('br'),'「記録の一覧」で参拝を記録するときに「御朱印の写真を追加」を押すと、ここに並びます。');box.append(e);return}
+ const tile=(ph,r,f,l)=>{const li=el('li'),b=el('button'),t=el('span');b.type='button';t.append(el('b',r?r.name||'（名称なし）':'記録が見つからない写真'),el('small',r?fmtD(r):''));b.append(ph,t);b.setAttribute('aria-label',(r?r.name+' '+fmtD(r)+' ':'')+l);b.onclick=f;li.append(b);return li};
+ if(L.length){const u=el('ul',null,'gg');L.forEach((x,n)=>{const h=el('span',null,'ph'),i=el('img');i.src=x.p.url;i.alt='';i.loading='lazy';h.append(i);u.append(tile(h,x.r,()=>gOpen(n),'の御朱印を大きく見る'))});box.append(u)}
+ if(no.length){const h=el('h3','写真がまだの御朱印');h.style.margin='26px 0 10px';const u=el('ul',null,'gg');for(const r of no)u.append(tile(el('span','＋ 写真を追加','ph no'),r,()=>{if(vBusy)return;phAdd=r.id;$('vpq').click()},'の御朱印の写真を追加'));box.append(h,u)}}
+function gOpen(n){gL=gList();gN=n;if(!$('gv').open){$('gv').showModal();document.documentElement.style.overflow='hidden'}gShow()}
+function gShow(){const x=gL[gN],{p,r}=x,c=$('gc');gDel=false;$('gi').src=p.url;$('gi').alt=r?r.name+'の御朱印':'御朱印';c.replaceChildren(el('b',r?r.name:'記録が見つからない写真'));
+ if(r){c.append(el('p',[fmtD(r),r.ad].filter(Boolean).join('　')));if(r.memo)c.append(el('p',r.memo))}c.append(el('p',`${gN+1} / ${gL.length}枚`));
+ $('gp').disabled=!gN;$('gn').disabled=gN>=gL.length-1;$('ge').textContent=r?'編集':'この写真を削除';
+ dbx('readonly',(t,f)=>f.get(p.id)).then(o=>{if(!o||gL[gN]!==x||!$('gv').open)return;if(gU)URL.revokeObjectURL(gU);gU=URL.createObjectURL(jpg(o.b));$('gi').src=gU}).catch(()=>{})}
+$('gp').onclick=()=>{if(gN>0){gN--;gShow()}};$('gn').onclick=()=>{if(gN<gL.length-1){gN++;gShow()}};$('gx').onclick=()=>$('gv').close();
+$('gv').onkeydown=e=>{if(e.key==='ArrowLeft')$('gp').onclick();if(e.key==='ArrowRight')$('gn').onclick()};
+$('gv').onclose=()=>{document.documentElement.style.overflow='';$('gi').removeAttribute('src');gL=[];if(gU){URL.revokeObjectURL(gU);gU=null}};
+$('ge').onclick=async()=>{const{p,r}=gL[gN];if(r){if(vBusy)return;$('gv').close();vShow(0);vStart(r);return}
+ if(!gDel){gDel=true;$('ge').textContent='本当に削除する';return}try{await phDel([p.id]);phDrop(new Set([p.id]));$('gv').close();vRender()}catch{$('ge').textContent='削除できませんでした'}};
+const vShow=n=>{vView=n;vRender()};
+$('vt1').onclick=()=>vShow(0);$('vt2').onclick=()=>vShow(1);
+// 書き出し：写真があるときは1行に1件ずつ、記録に photos を添えて書く（写真が多くても読み込めるように）
+const b64=b=>new Promise((ok,ng)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=()=>ng(r.error);r.readAsDataURL(jpg(b))});
+async function expPhotos(){const vs=V.slice(),now=Date.now(),parts=['[\n'];let n=0,all=vs.reduce((s,r)=>s+phOf(r.id).length,0);
+ for(let i=0;i<vs.length;i++){const ps=[];for(const p of phOf(vs[i].id)){vmsg(`写真をまとめています… ${++n}/${all}`);const o=await dbx('readonly',(t,f)=>f.get(p.id));if(!o)throw new Error('photo');ps.push({id:p.id,t:p.t,d:await b64(o.b)})}
+  parts.push(new Blob([JSON.stringify(ps.length?{...vs[i],photos:ps}:vs[i]),i<vs.length-1?',\n':'\n'])) }
+ parts.push(']');return{blob:new Blob(parts,{type:'application/json'}),n:vs.length,ph:all,now}}
+async function*impRows(f){if(!(await f.slice(0,3).text()).startsWith('[\n{')){const a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;yield*a;return}
+ const d=new TextDecoder;let s='',end=false;const row=l=>{l=l.trim().replace(/,$/,'');if(!l||l==='[')return;if(end)throw 0;if(l===']'){end=true;return}return JSON.parse(l)};
+ for(let i=0;i<f.size;i+=4194304){s+=d.decode(await f.slice(i,i+4194304).arrayBuffer(),{stream:true});const a=s.split('\n');s=a.pop();for(const l of a){const x=row(l);if(x)yield x}}
+ const x=row(s);if(x)yield x;if(!end)throw 0}
+async function impPhotos(f){const ids=new Set(V.map(r=>r.id)),got=new Set(PH.map(p=>p.id));let n=0,ng=0;
+ for await(const x of impRows(f)){if(!x||!ids.has(x.id)||!Array.isArray(x.photos))continue;
+  for(const q of x.photos){if(!q||typeof q.id!=='string'||!q.id||got.has(q.id))continue;let p;
+   try{const m=/^data:image\/jpeg;base64,/.exec(q.d);if(!m)throw 0;const u=Uint8Array.from(atob(q.d.slice(m[0].length)),c=>c.charCodeAt(0)).buffer;p={id:q.id,v:x.id,t:Number.isFinite(q.t)?q.t:Date.now(),f:u,b:await shrink(jpg(u),480,.78)}}catch{ng++;continue}
+   await phSave([p]);phPut([p]);got.add(p.id);vmsg(`写真を読み込んでいます… ${++n}枚`)}}
+ return[n,ng]}
 const p2=n=>String(n).padStart(2,'0');
 const vNow=()=>{const d=new Date();return[`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,`${p2(d.getHours())}:${p2(d.getMinutes())}`]};
 const wareki=y=>y>=2019?'令和'+(y===2019?'元':y-2018)+'年':y>=1989?'平成'+(y===1989?'元':y-1988)+'年':'';
 const vmsg=(t,e)=>{$('vm').textContent=t||'';$('vm').classList.toggle('e',!!e)};
-function vReset(){$('vf').reset();[$('vd').value,$('vt').value]=vNow();vEdit=null;vSrc=null;$('vsb').textContent='記録する';$('vcx').hidden=true}
-function recFrom(s){vReset();$('vn').value=s.name;$('va').value=s.ad||'';vSrc={o:O.name,d:nm(s.b),k:String(fk(s.k)),name:s.name,la:s.la,lo:s.lo};vmsg(s.name+'を入れました。日時を確かめて「記録する」を押してください。');$('visits').scrollIntoView();$('vn').focus({preventScroll:true})}
-function vStart(r){vEdit=r.id;vSrc=null;$('vn').value=r.name||'';$('va').value=r.ad||'';$('vd').value=r.date||'';$('vt').value=r.time||'';$('vmemo').value=r.memo||'';$('vseal').checked=!!r.seal;
+function vReset(){$('vf').reset();[$('vd').value,$('vt').value]=vNow();vEdit=null;vSrc=null;for(const p of vNew)URL.revokeObjectURL(p.url);vNew=[];vRm.clear();vPend();$('vsb').textContent='記録する';$('vcx').hidden=true}
+function recFrom(s){if(vBusy)return;vView=0;vReset();vRender();$('vn').value=s.name;$('va').value=s.ad||'';vSrc={o:O.name,d:nm(s.b),k:String(fk(s.k)),name:s.name,la:s.la,lo:s.lo};vmsg(s.name+'を入れました。日時を確かめて「記録する」を押してください。');$('visits').scrollIntoView();$('vn').focus({preventScroll:true})}
+function vStart(r){if(vBusy)return;vReset();vEdit=r.id;vPend();$('vn').value=r.name||'';$('va').value=r.ad||'';$('vd').value=r.date||'';$('vt').value=r.time||'';$('vmemo').value=r.memo||'';$('vseal').checked=!!r.seal;
  $('vsb').textContent='更新する';$('vcx').hidden=false;vmsg('記録を編集しています。');$('vf').scrollIntoView();$('vn').focus({preventScroll:true})}
 function vRender(){
  const st=$('vst');st.replaceChildren();
- for(const[n,t]of[[V.length,'回参拝'],[new Set(V.map(r=>r.name)).size,'社'],[V.filter(r=>r.seal).length,'枚の御朱印']]){const s=el('span');s.append(el('b',String(n)),t);st.append(s)}
- const box=$('vls');box.replaceChildren();vWarn(box);
+ for(const[n,t]of[[V.length,'回参拝'],[new Set(V.map(r=>r.name)).size,'社'],[V.filter(r=>r.seal).length,'枚の御朱印'],...(PH.length?[[PH.length,'枚の写真']]:[])]){const s=el('span');s.append(el('b',String(n)),t);st.append(s)}
+ $('vf').hidden=!!vView;$('vt1').classList.toggle('p',!vView);$('vt2').classList.toggle('p',!!vView);$('vt1').setAttribute('aria-pressed',!vView);$('vt2').setAttribute('aria-pressed',!!vView);
+ const box=$('vls');box.replaceChildren();vWarn(box);if(vView){$('vf').after($('vm'));gRender(box);return}$('vcx').before($('vm'));
  if(!V.length){const e=el('div',null,'ve');e.append(el('b','まだ記録がありません'),el('br'),'フォームに神社名と日時を入れて「記録する」を押すと、ここに年ごとに並びます。');box.append(e);return}
  const g=new Map();V.slice().sort((a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||''))).forEach(r=>{const y=(r.date||'').slice(0,4)||'日付なし';g.has(y)||g.set(y,[]);g.get(y).push(r)});
  g.forEach((rs,y)=>{const sec=el('section',null,'vy'),h=el('h3',/^\d{4}$/.test(y)?y+'年':y);if(/^\d{4}$/.test(y))h.append(el('small',[wareki(+y),rs.length+'件'].filter(Boolean).join('・')));
@@ -305,31 +406,39 @@ function vItem(r){const li=el('li'),dt=el('div',null,'dt'),[,m,d]=(r.date||'--')
  dt.append(el('b',r.date?(+m)+'/'+(+d):'—'),el('span',wd+(r.time?' '+r.time:'')));
  const bd=el('div');bd.append(el('div',r.name||'（名称なし）','nm'));if(r.ad)bd.append(el('div',r.ad,'sm'));
  if(r.from&&r.from.o)bd.append(el('div',`${r.from.o}から ${r.from.d} ${r.from.k}km`,'sm'));if(r.memo)bd.append(el('div',r.memo,'mm'));
+ const ps=phOf(r.id);if(ps.length){const w=el('div',null,'vph');ps.forEach((p,n)=>{const b=el('button'),i=el('img');b.type='button';i.src=p.url;i.alt='';i.loading='lazy';b.setAttribute('aria-label',`${r.name||''}の御朱印の写真${n+1}を大きく見る`);b.append(i);b.onclick=()=>gOpen(gList().findIndex(x=>x.p===p));w.append(b)});bd.append(w)}
  const sd=el('div',null,'sd');if(r.seal){const s=el('span','御朱印','seal');s.title='御朱印をいただいた';sd.append(s)}
  const ac=el('div',null,'ac');
- if(vDel===r.id){const y=el('button','削除する','btn'),n=el('button','やめる','btn');y.type=n.type='button';y.onclick=()=>{const keep=V;V=V.filter(x=>x.id!==r.id);vDel=null;if(!vsave()){V=keep;vmsg('削除できませんでした。',1)}else{if(vEdit===r.id)vReset();vmsg('削除しました。')}vChanged()};n.onclick=()=>{vDel=null;vRender()};ac.append(el('span','削除しますか？','cf'),y,n)}
+ if(vDel===r.id){const y=el('button','削除する','btn'),n=el('button','やめる','btn');y.type=n.type='button';y.onclick=()=>{if(vBusy)return;const keep=V;V=V.filter(x=>x.id!==r.id);vDel=null;if(!vsave()){V=keep;vmsg('削除できませんでした。',1)}else{if(vEdit===r.id)vReset();vmsg('削除しました。');const ids=phOf(r.id).map(p=>p.id);if(ids.length){phDrop(new Set(ids));phDel(ids).catch(()=>{})}}vChanged()};n.onclick=()=>{vDel=null;vRender()};ac.append(el('span',ps.length?`写真${ps.length}枚も消えます。削除しますか？`:'削除しますか？','cf'),y,n)}
  else{const e=el('button','編集','btn'),x=el('button','削除','btn');e.type=x.type='button';e.setAttribute('aria-label',(r.name||'')+'の記録を編集');x.setAttribute('aria-label',(r.name||'')+'の記録を削除');e.onclick=()=>vStart(r);x.onclick=()=>{vDel=r.id;vRender()};ac.append(e,x)}
  sd.append(ac);li.append(dt,bd,sd);return li}
-$('vf').onsubmit=e=>{e.preventDefault();const r={id:vEdit||Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:$('vn').value.trim(),ad:$('va').value.trim(),date:$('vd').value,time:$('vt').value,memo:$('vmemo').value.trim(),seal:$('vseal').checked};
+$('vf').onsubmit=async e=>{e.preventDefault();if(vBusy)return;const r={id:vEdit||Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:$('vn').value.trim(),ad:$('va').value.trim(),date:$('vd').value,time:$('vt').value,memo:$('vmemo').value.trim(),seal:$('vseal').checked};
  if(!r.name){vmsg('神社名を入力してください。',1);$('vn').focus();return}if(!r.date){vmsg('日付を入力してください。',1);$('vd').focus();return}
  const old=V.find(x=>x.id===vEdit);
  if(old){if(old.from)r.from=old.from;if(Number.isFinite(old.la)&&nrm(old.name)===nrm(r.name)){r.la=old.la;r.lo=old.lo}}
  else if(vSrc&&vSrc.name===r.name){r.from={o:vSrc.o,d:vSrc.d,k:vSrc.k};if(Number.isFinite(vSrc.la)){r.la=vSrc.la;r.lo=vSrc.lo}}
- const keep=V;V=old?V.map(x=>x.id===old.id?r:x):[...V,r];
- if(!vsave()){V=keep;vmsg('このブラウザに保存できませんでした。プライベートモードでは保存できないことがあります。',1);return}
- vReset();vmsg(old?'更新しました。':'記録しました。');vChanged();if(!old)persist()};
+ const add=vNew.map(p=>({...p,v:r.id})),rm=[...vRm];
+ if(add.length){vLock(true);vmsg('写真を保存しています…');try{await phSave(add)}catch(x){vmsg(phErr(x),1);return}finally{vLock(false)}}
+ const keep=V;V=V.some(x=>x.id===r.id)?V.map(x=>x.id===r.id?r:x):[...V,r];
+ if(!vsave()){V=keep;if(add.length)phDel(add.map(p=>p.id)).catch(()=>{});vmsg('このブラウザに保存できませんでした。プライベートモードでは保存できないことがあります。',1);return}
+ phPut(add);if(rm.length){phDrop(new Set(rm));phDel(rm).catch(()=>{})}vReset();vmsg(old?'更新しました。':'記録しました。');vChanged();if(!old||add.length)persist()};
 $('vcx').onclick=()=>{vReset();vmsg('')};
-$('vex').onclick=()=>{if(!V.length){vmsg('書き出す記録がまだありません。',1);return}const[d]=vNow(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(V,null,1)],{type:'application/json'}));a.download='sanpai-'+d.replace(/-/g,'')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);vExp(V.length);vmsg(V.length+'件を書き出しました。');vRender()};
+$('vex').onclick=async()=>{if(vBusy)return;$('vdl').hidden=true;if(!V.length){vmsg('書き出す記録がまだありません。',1);return}
+ if(V.some(r=>phOf(r.id).length)){vLock(true);try{const x=await expPhotos(),a=el('a',`ファイルを保存する（約${Math.max(1,Math.round(x.blob.size/1e6))}MB）`);if($('vdl').u)URL.revokeObjectURL($('vdl').u);a.href=$('vdl').u=URL.createObjectURL(x.blob);a.download='sanpai-'+vNow()[0].replace(/-/g,'')+'.json';
+   a.onclick=()=>{vExp(x.n);try{localStorage.setItem(PE,String(x.now))}catch{}vmsg(`${x.n}件の記録と${x.ph}枚の写真を書き出しました。`);setTimeout(vRender,500)};$('vdl').replaceChildren(a);$('vdl').hidden=false;vmsg('準備ができました。下の「ファイルを保存する」を押してください。');$('vdl').scrollIntoView({block:'center'})}catch{vmsg('書き出せませんでした。もう一度お試しください。',1)}finally{vLock(false)}return}
+ const[d]=vNow(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(V,null,1)],{type:'application/json'}));a.download='sanpai-'+d.replace(/-/g,'')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);vExp(V.length);vmsg(V.length+'件を書き出しました。');vRender()};
 $('vim').onclick=()=>$('vfile').click();
-$('vfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- try{const a=JSON.parse(await f.text());if(!Array.isArray(a))throw 0;const ids=new Set(V.map(r=>r.id)),add=[];
-  for(const x of a){if(!x||typeof x.name!=='string'||typeof x.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.date))continue;const id=typeof x.id==='string'&&x.id?x.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(ids.has(id))continue;ids.add(id);
+$('vfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||vBusy)return;vLock(true);let saved=false;
+ try{const fresh=!PH.length;let hasP=false;const ids=new Set(V.map(r=>r.id)),add=[];
+  for await(const x of impRows(f)){if(x&&Array.isArray(x.photos)&&x.photos.length)hasP=true;if(!x||typeof x.name!=='string'||typeof x.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.date))continue;const id=typeof x.id==='string'&&x.id?x.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(ids.has(id))continue;ids.add(id);
    const r={id,name:x.name.slice(0,80),ad:String(x.ad||'').slice(0,80),date:x.date,time:/^\d{2}:\d{2}$/.test(x.time)?x.time:'',memo:String(x.memo||'').slice(0,1000),seal:!!x.seal};
    if(x.from&&typeof x.from.o==='string')r.from={o:x.from.o.slice(0,80),d:String(x.from.d||''),k:String(x.from.k||'')};
    if(Number.isFinite(x.la)&&Number.isFinite(x.lo)){r.la=x.la;r.lo=x.lo}add.push(r)}
-  const keep=V;V=[...V,...add];if(!vsave()){V=keep;vmsg('このブラウザに保存できませんでした。',1);return}vmsg(add.length?add.length+'件を読み込みました。':'新しい記録はありませんでした。');vChanged();if(add.length)persist()}
- catch{vmsg('読み込めませんでした。「書き出す」で作ったファイルを選んでください。',1)}};
-addEventListener('storage',e=>{if(e.key===VK){V=vload();vChanged()}});
+  const keep=V;V=[...V,...add];if(!vsave()){V=keep;vmsg('このブラウザに保存できませんでした。',1);return}saved=true;
+  const[n,ng]=hasP&&phOK?await impPhotos(f):[0,0];if(n&&fresh&&!ng)try{localStorage.setItem(PE,String(Math.max(...PH.map(p=>p.t))))}catch{}
+  vmsg([add.length?add.length+'件':'',n?`写真${n}枚`:''].filter(Boolean).join('と')+(add.length||n?'を読み込みました。':'新しい記録はありませんでした。')+(ng?`写真${ng}枚は読み込めませんでした。`:'')+(hasP&&!phOK?'この画面では写真を保存できないため、写真は入っていません。':''),ng||hasP&&!phOK);vPend();vChanged();if(add.length||n)persist()}
+ catch(x){vPend();vChanged();vmsg(saved?'記録は読み込みましたが、写真の一部を保存できませんでした。'+(x&&x.name==='QuotaExceededError'?'空き容量を確かめて、':'')+'もう一度読み込むと続きから入ります。':'読み込めませんでした。「書き出す」で作ったファイルを選んでください。',1)}finally{vLock(false)}};
+addEventListener('storage',e=>{if(e.key===VK){V=vload();vChanged();if(phOK&&!vBusy)phLoad()}});
 $('vcp').onclick=async()=>{if(!V.length){vmsg('コピーする記録がまだありません。',1);return}
  const rows=V.slice().sort((a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||''))).map(r=>{const d=r.date?new Date(r.date+'T00:00'):null;
   return[(r.date||'').replace(/-/g,'/')+(d&&!isNaN(d)?'（'+WK[d.getDay()]+'）':'')+(r.time?' '+r.time:''),r.name+(r.ad?'（'+r.ad+'）':''),r.seal?'［御朱印］':'',r.memo?'… '+r.memo.replace(/\s+/g,' '):''].filter(Boolean).join(' ')});
@@ -340,9 +449,10 @@ let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();in
 $('inst').onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch{}instEv=null;$('inst').hidden=true};
 addEventListener('appinstalled',()=>{$('inst').hidden=true});
 if('serviceWorker'in navigator&&!framed&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-vReset();vIndex();vRender();
-$('tolog').onclick=()=>{$('visits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});history.replaceState(null,'','#visits')};
-if(location.hash==='#visits')requestAnimationFrame(()=>$('visits').scrollIntoView());
+vReset();vIndex();vRender();phLoad();
+$('tolog').onclick=()=>{vShow(0);$('visits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});history.replaceState(null,'','#visits')};
+$('togo').onclick=()=>{vShow(1);$('visits').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});history.replaceState(null,'','#goshuin')};
+if(location.hash==='#visits'||location.hash==='#goshuin')requestAnimationFrame(()=>$('visits').scrollIntoView());
 // 毎日の暦と吉方位（日本時間の天文計算から作った表。2025〜2050年）
 {const KD={"LY":[[19763,0,1746],[20117,6,3749],[20501,0,3749],[20856,0,3658],[21210,5,3222],[21593,0,3227],[21948,0,1370],[22302,3,2773],[22686,0,2921],[23041,11,5970],[23425,0,1874],[23779,0,2853],[24133,6,5707],[24517,0,2635],[24871,0,1195],[25225,5,1371],[25609,0,1389],[25964,0,2921],[26319,2,6994],[26703,0,3474],[27057,7,7461],[27441,0,3365],[27795,0,2637],[28149,5,5293],[28533,0,694],[28887,0,1461],[29242,3,3497]],"TB":[5,20,3,18,5,20,4,19,5,20,5,21,6,22,7,22,7,22,7,23,7,22,6,21],"TS":["101100000000000000100010","000000010100100101100011","001100110110110101100011","001111111110111111111011","101100000000000000100000","000000010100100101100010","001000110100110101100011","001111111110111111101011","101100000000000000100000","000000010100100101100010","001000110100110101100011","001111111110111111100011","101100000000000000100000","000000010100100101100010","001000110100110101100011","001111111110111111100011","101100000000000000100000","000000010100100101100010","001000110100110101100011","001111110110110111100011","101100000000000000100000","000000010000100100100010","001000010100110101100011","001111110110110111100011","101100000000000000000000","000000010000100100100010","001000010100100101100011"],"KS":[[20083,1,1],[20263,9,-1],[20443,1,1],[20623,9,-1],[20803,1,1],[20983,9,-1],[21163,1,1],[21343,9,-1],[21523,1,1],[21703,9,-1],[21883,1,1],[22063,9,-1],[22243,1,1],[22423,9,-1],[22633,7,1],[22663,1,1],[22843,9,-1],[23023,1,1],[23203,9,-1],[23383,1,1],[23563,9,-1],[23743,1,1],[23923,9,-1],[24103,1,1],[24283,9,-1],[24463,1,1],[24643,9,-1],[24823,1,1],[25003,9,-1],[25183,1,1],[25363,9,-1],[25543,1,1],[25723,9,-1],[25903,1,1],[26083,9,-1],[26263,1,1],[26443,9,-1],[26653,7,1],[26683,1,1],[26863,9,-1],[27043,1,1],[27223,9,-1],[27403,1,1],[27583,9,-1],[27763,1,1],[27943,9,-1],[28123,1,1],[28303,9,-1],[28483,1,1],[28663,9,-1],[28843,1,1],[29023,9,-1],[29203,1,1],[29383,9,-1],[29563,1,1]]};
 // LY:旧暦の年ごとに[元日,閏月,大の月の印] TB・TS:二十四節気の日 KS:日の九星の[切り替え日,最初の星,進む向き]
