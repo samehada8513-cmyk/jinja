@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>はじめての方へ｜恵方神社検索アプリ</title>
+<meta name="description" content="ホーム画面への追加、位置情報の許可、神社の探し方、参拝の記録のしかたを、絵と画面で紹介します。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="恵方神社検索アプリ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="はじめての方へ｜恵方神社検索アプリ">
+<meta property="og:description" content="ホーム画面への追加、位置情報の許可、神社の探し方、参拝の記録のしかたを、絵と画面で紹介します。">
+<meta property="og:url" content="https://samehada8513-cmyk.github.io/jinja/tsukaikata.html">
+<meta property="og:image" content="https://samehada8513-cmyk.github.io/jinja/ogp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="朝日と方位盤を背にした鳥居の絵">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c3321c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="恵方神社">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="info.css">
+<style>
+body{font-size:17px}[hidden]{display:none!important}
+section{scroll-margin-top:8px}h3{font-size:18px;margin-top:22px}
+.toc{list-style:none;padding:0;margin:0}.toc a{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font-weight:700}
+.toc li{padding:0}.toc i,.st>li::before,.key i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 sans-serif}
+.toc i,.st>li::before{background:var(--red);color:var(--bg)}
+.key i{background:#ffd24a;color:#1d1512;border:2px solid #1d1512}
+.st,.key{list-style:none;padding:0;margin:0 0 10px}
+.st{counter-reset:s}.st>li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 12px;padding:10px 0}.st>li::before{content:counter(s)}
+.key li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:8px 0}
+.st p{margin:0}.st .n{margin-top:2px}
+.pic{display:block;margin:8px 0 2px;max-width:320px;width:100%;height:auto}
+.shot{display:block;width:100%;max-width:340px;height:auto;margin:10px auto 12px;border:1px solid var(--line);border-radius:12px}
+.os{border:1.5px solid var(--line);border-radius:8px;margin:0 0 12px}.os>summary{cursor:pointer;font-weight:700;font-size:18px;padding:13px 14px}.os>div{padding:0 14px 12px}
+.app{display:flex;align-items:center;gap:14px;margin:0 0 12px}.app img{flex:none;width:64px;height:64px;border-radius:14px}
+.dlg{max-width:270px;margin:12px auto;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;box-shadow:0 3px 14px #0002}.dlg p{margin:0 0 12px;font-weight:700;line-height:1.5}
+.dlg span{display:block;border:1.5px solid var(--line);border-radius:22px;padding:7px;margin-top:8px}.dlg .y{background:#ffd24a;color:#1d1512;border-color:#1d1512;font-weight:700}
+</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-share" fill="none" stroke="#1d1512" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-4 -3H-8V11H8V-3H4M0 4V-11M-4.500 -7L0 -11.500L4.500 -7"/></g>
+<g id="i-menu" stroke="#1d1512" stroke-width="2.400" stroke-linecap="round"><path d="M-8 -6H8M-8 0H8M-8 6H8"/></g>
+<g id="i-dots" fill="#1d1512"><circle cx="-7" r="2.300"/><circle r="2.300"/><circle cx="7" r="2.300"/></g>
+<g id="i-vdots" fill="#1d1512"><circle cy="-7" r="2.300"/><circle r="2.300"/><circle cy="7" r="2.300"/></g>
+<g id="i-plus" fill="none" stroke="#1d1512" stroke-width="2.200" stroke-linecap="round"><rect x="-9" y="-9" width="18" height="18" rx="4"/><path d="M0 -4.500V4.500M-4.500 0H4.500"/></g>
+</defs></svg>
+<header><div class="in"><a href="hougaku-jinja.html">← 恵方神社検索アプリへ戻る</a><h1>はじめての方へ</h1><p>今いる場所から、恵方や吉方位にある神社を探せます。お参りの記録も残せます。無料で、会員登録はいりません。</p></div></header>
+<main class="in">
+<section><p class="box" id="sa" hidden>いま、ホーム画面に追加した版で開いています。1は終わっているので、2から進めてください。</p>
+<ol class="toc"><li><a href="#tsuika"><i>1</i>ホーム画面に追加する</a></li><li><a href="#ichi"><i>2</i>今いる場所を使えるようにする</a></li><li><a href="#sagasu"><i>3</i>神社を探す</a></li><li><a href="#kiroku"><i>4</i>お参りを記録する</a></li><li><a href="#komatta"><i>？</i>困ったとき</a></li></ol></section>
+
+<section id="tsuika"><h2>1　ホーム画面に追加する</h2>
+<div class="app"><img src="icon-192.png" alt="赤い丸に鳥居のアイコン" width="64" height="64"><p>スマホの最初の画面にこの絵が並び、押すだけで開けるようになります。</p></div>
+<p class="box"><b>お参りの記録は、追加したあとに始めてください。</b><br>iPhoneでは、Safariで付けた記録はホーム画面の版に出てきません。記録の置き場所が別々のためです。</p>
+<p id="ib" hidden><button type="button" class="btn" id="ins">ホーム画面に追加する</button></p>
+<details class="os" id="dI" open><summary>iPhoneの方</summary><div>
+<p class="n">Safari（青い方位磁石の絵のアプリ）で、このページを開いたまま進めます。</p>
+<ol class="st">
+<li><div><p>画面の下にある、次のどれかのボタンを押します。</p>
+<svg class="pic" viewBox="0 0 320 196" role="img" aria-label="iPhoneの画面の下の部分。左の三本線のボタン、右の点が三つのボタン、または四角から上向きの矢印が出たボタンのどれかがある">
+<g font-family="sans-serif" font-size="13" fill="#1d1512"><rect width="320" height="196" rx="10" fill="#efe9e6"/>
+<rect x="12" y="12" width="296" height="48" rx="24" fill="#fff"/><circle cx="40" cy="36" r="19" fill="#ffd24a" stroke="#1d1512" stroke-width="1.500"/><use href="#i-menu" x="40" y="36"/><text x="74" y="41">左側の三本線</text>
+<rect x="12" y="74" width="296" height="48" rx="24" fill="#fff"/><circle cx="280" cy="98" r="19" fill="#ffd24a" stroke="#1d1512" stroke-width="1.500"/><use href="#i-dots" x="280" y="98"/><text x="246" y="103" text-anchor="end">右側の点三つ</text>
+<rect x="12" y="136" width="296" height="48" rx="24" fill="#fff"/><circle cx="160" cy="160" r="19" fill="#ffd24a" stroke="#1d1512" stroke-width="1.500"/><use href="#i-share" x="160" y="160"/><text x="190" y="165">四角と上向き矢印</text></g></svg>
+<p class="n">iPhoneの新しさや設定で形が変わります。見えないときは、画面を少し下へなぞると出てきます。</p></div></li>
+<li><div><p>三本線か点三つを押した方は、出てきた中の<b>「共有」</b>を押します。</p><p class="n">四角と上向き矢印を押した方は、次へ進んでください。</p></div></li>
+<li><div><p><b>「ホーム画面に追加」</b>を押します。</p>
+<svg class="pic" viewBox="0 0 320 52" role="img" aria-label="四角の中にプラスの印と、ホーム画面に追加の文字"><rect width="320" height="52" rx="10" fill="#efe9e6"/><rect x="6" y="6" width="308" height="40" rx="8" fill="#ffd24a" stroke="#1d1512" stroke-width="1.500"/><use href="#i-plus" x="30" y="26"/><text x="52" y="31" font-family="sans-serif" font-size="15" font-weight="700" fill="#1d1512">ホーム画面に追加</text></svg>
+<p class="n">見当たらないときは、下向き矢印の丸いボタンか「その他」を押し、上へなぞって下の方を探します。</p></div></li>
+<li><div><p>右上の<b>「追加」</b>を押します。</p><p class="n">「Webアプリとして開く」が出たら、オン（緑）のままにします。</p></div></li>
+<li><div><p>ホーム画面にできた鳥居の絵を押して開きます。<b>これからは、いつもここから開いてください。</b></p></div></li></ol>
+</div></details>
+<details class="os" id="dA" open><summary>Androidの方</summary><div>
+<p class="n">Chrome（赤・黄・緑・青の丸い絵のアプリ）で、このページを開いたまま進めます。</p>
+<ol class="st">
+<li><div><p>画面の右上にある、点が縦に三つ並んだボタンを押します。</p>
+<svg class="pic" viewBox="0 0 320 60" role="img" aria-label="Androidの画面の上の部分。右端に点が縦に三つ並んだボタンがある"><rect width="320" height="60" rx="10" fill="#efe9e6"/><rect x="12" y="10" width="246" height="40" rx="20" fill="#fff"/><text x="30" y="35" font-family="sans-serif" font-size="13" fill="#63534d">samehada8513-cmyk.github.io</text><circle cx="288" cy="30" r="19" fill="#ffd24a" stroke="#1d1512" stroke-width="1.500"/><use href="#i-vdots" x="288" y="30"/></svg></div></li>
+<li><div><p><b>「インストールしてショートカットを作成」</b>を押します。</p><p class="n">スマホによっては「ホーム画面に追加」や「アプリをインストール」と出ます。</p></div></li>
+<li><div><p><b>「インストール」</b>を押し、画面の案内に沿って進めます。</p></div></li>
+<li><div><p>ホーム画面にできた鳥居の絵を押して開きます。</p><p class="n">ホーム画面に見当たらないときは、アプリの一覧も見てください。</p></div></li></ol>
+</div></details>
+<h3>LINEなどから開いた方へ</h3>
+<p>LINEなどの中で開いていると、追加できないことがあります。画面の端にあるメニューから「Safariで開く」や「ブラウザで開く」を選んでから進めてください。</p>
+<h3>もうSafariで記録を付けていた方へ</h3>
+<p>記録は移せます。Safariで開き、参拝記録帳の下にある「書き出す」でファイルを保存します。次に鳥居の絵から開いて、同じ場所の「読み込む」でそのファイルを選びます。</p></section>
+
+<section id="ichi"><h2>2　今いる場所を使えるようにする</h2>
+<p>アプリで「現在地を取得する」を押すと、位置情報を使ってよいか聞かれます。<b>「許可」と書かれた方</b>を押してください。2回続けて聞かれることもあります。</p>
+<div class="dlg" role="img" aria-label="確認の画面の例。位置情報を使ってよいか聞かれたら、許可を押す"><p>位置情報の使用を<br>許可しますか？</p><span class="y">許可</span><span>許可しない</span></div>
+<p class="n">絵は例です。実際の言葉は「アプリの使用中は許可」「1度だけ許可」など、スマホによって少し違います。</p>
+<p>場所は、方角の計算と、近くの神社を探すために使います。くわしくは<a href="privacy-center.html">プライバシーセンター</a>にあります。</p>
+<h3>許可したくないとき</h3>
+<p>許可しなくても使えます。画面の上の「（変更）」と書かれたボタンを押し、市区町村の名前を入れて選んでください。</p>
+<h3>「許可しない」を押してしまったとき</h3>
+<details class="os" id="eI" open><summary>iPhoneの方</summary><div><ol class="st">
+<li><div><p>iPhoneの「設定」を開き、「プライバシーとセキュリティ」、「位置情報サービス」の順に押します。</p></div></li>
+<li><div><p>いちばん上の「位置情報サービス」をオン（緑）にします。</p></div></li>
+<li><div><p>同じ画面の下の方にある「SafariのWebサイト」を押し、「使用中」と書かれたものを選びます。「正確な位置情報」もオンにします。</p></div></li>
+<li><div><p>アプリをいったん閉じて開き直し、もう一度「現在地を取得する」を押します。</p></div></li></ol>
+<p class="n">それでも聞かれないときは、「設定」の中の「Safari」を開き、「位置情報」を「確認」にしてください。「Safari」は「設定」のいちばん下の「アプリ」の中にあることもあります。</p></div></details>
+<details class="os" id="eA" open><summary>Androidの方</summary><div><ol class="st">
+<li><div><p>画面の上の端から下へなぞり、「位置情報」がオンになっているか確かめます。</p></div></li>
+<li><div><p>Chromeでこのアプリを開き、アドレスの左にある小さな印を押します。</p></div></li>
+<li><div><p>「権限」を押し、「位置情報」を許可にします。</p></div></li>
+<li><div><p>アプリを開き直し、もう一度「現在地を取得する」を押します。</p></div></li></ol></div></details></section>
+
+<section id="sagasu"><h2>3　神社を探す</h2>
+<h3>場所を決める</h3>
+<img class="shot" src="tsukaikata-1.png" width="780" height="1348" alt="アプリの上の部分。現在地を取得するボタン、場所の変更ボタン、方位の地図">
+<ol class="key">
+<li><i>1</i><span><b>現在地を取得する</b>　今いる場所が地図の真ん中になります。</span></li>
+<li><i>2</i><span><b>（変更）</b>　ほかの場所から探したいときに押します。</span></li>
+<li><i>3</i><span><b>方位の地図</b>　上が北です。指でなぞると方角が変わります。赤い番号が神社です。</span></li></ol>
+<h3>方角を決める</h3>
+<img class="shot" src="tsukaikata-2.png" width="780" height="1083" loading="lazy" alt="方角を選ぶボタン。恵方、今日の吉方位、スマホの向き、距離">
+<ol class="key">
+<li><i>1</i><span><b>その年の恵方</b>　恵方参りをしたいときは、これを押すだけです。</span></li>
+<li><i>2</i><span><b>今日の吉方位</b>　生まれた年を選ぶと、その日のよい方角が分かります。方角を押すと、その方角の神社が出ます。</span></li>
+<li><i>3</i><span><b>スマホの向きに合わせる</b>　スマホを平らに持ち、行きたい方へ向けます。もう一度押すと、その方角で止まります。</span></li>
+<li><i>4</i><span><b>距離</b>　地図に映す広さを選びます。歩くなら5km、車なら20kmや50kmが目安です。</span></li></ol>
+<h3>神社を選ぶ</h3>
+<p>下へ進むと、その方角の神社が近い順に並びます。</p>
+<img class="shot" src="tsukaikata-3.png" width="780" height="717" loading="lazy" alt="神社の一覧。神社ごとに記録ボタンと地図ボタンがある">
+<ol class="key">
+<li><i>1</i><span><b>記録</b>　お参りした神社を記録帳に残します。</span></li>
+<li><i>2</i><span><b>地図</b>　Googleマップで場所を見られます。</span></li></ol>
+<p>小さな神社が見つからないときは、一覧の下の「地元の神社をGoogleマップで探す」も使えます。お出かけの前に、場所やお参りできる時間を神社の案内で確かめてください。</p></section>
+
+<section id="kiroku"><h2>4　お参りを記録する</h2>
+<p>一覧の「記録」を押すと、神社の名前と今日の日付が入った画面になります。一覧にない神社は、名前を自分で入れられます。</p>
+<img class="shot" src="tsukaikata-4.png" width="780" height="1465" loading="lazy" alt="参拝記録帳に書き込む画面。日付、メモ、御朱印の写真、記録するボタン">
+<ol class="key">
+<li><i>1</i><span><b>日付と時刻</b>　別の日のお参りなら直します。</span></li>
+<li><i>2</i><span><b>メモ</b>　願い事や思い出を自由に書けます。空のままでもかまいません。</span></li>
+<li><i>3</i><span><b>御朱印の写真</b>　入れた写真は「御朱印コレクション」に並びます。</span></li>
+<li><i>4</i><span><b>記録する</b>　最後にここを押すと残ります。</span></li></ol>
+<p class="box"><b>ときどき「書き出す」を押して、控えを残してください。</b><br>記録と写真は、お使いのスマホの中だけにあります。スマホを替えたり、アプリやブラウザのデータを消したりすると、なくなります。控えのファイルがあれば「読み込む」で元に戻せます。</p></section>
+
+<section id="komatta"><h2>困ったとき</h2><dl>
+<dt>近くの神社が出てこない</dt><dd>電波のよい所で、一覧の上に出る「再読み込み」を押してください。混み合っていると、少し待つとうまくいくことがあります。</dd>
+<dt>場所がずれている</dt><dd>建物の中や地下では、ずれることがあります。外に出て、もう一度「現在地を取得する」を押してください。</dd>
+<dt>方角がおかしい</dt><dd>磁石の付いたケースや、車、鉄の柱のそばでは狂いやすくなります。離れてから試すか、地図を指でなぞって選んでください。</dd>
+<dt>前に付けた記録が見えない</dt><dd>いつもと違う開き方をしていないか確かめてください。iPhoneでは、鳥居の絵から開いたときとSafariで開いたときで、記録が別々です。</dd>
+</dl>
+<h3>ほかにできること</h3>
+<ul><li><a href="sahou.html">神棚と参拝の作法</a></li><li><a href="ujigami.html">氏神さまを調べる</a></li><li><a href="lucky.html">今月のラッキーナンバーと方位</a></li></ul>
+<p>解決しないときは、<a href="toiawase.html">お問い合わせ</a>からお知らせください。</p>
+<a class="btn" href="hougaku-jinja.html" style="margin-top:16px;background:var(--red);color:var(--bg)">アプリを開く</a></section>
+</main>
+<footer class="inf"><div class="in"><nav aria-label="使い方、規約、お問い合わせ"><a href="tsukaikata.html" aria-current="page">使い方</a><a href="kiyaku.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="privacy-center.html">プライバシーセンター</a><a href="menseki.html">免責事項</a><a href="toiawase.html">お問い合わせ</a></nav><p>iPhoneとAndroidの手順は、2027年1月2日にAppleとGoogleの案内などで確かめました。スマホの更新で、ボタンの名前や場所が変わることがあります。</p></div></footer>
+<script>
+{const $=i=>document.getElementById(i),u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1,and=/Android/.test(u);
+// 使っているスマホの説明だけを開いておく（もう一方も押せば読める）
+if(ios){$('dA').open=$('eA').open=false}else if(and){$('dI').open=$('eI').open=false}
+const sa=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;if(sa)$('sa').hidden=false;
+let ev=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('ib').hidden=false});
+$('ins').onclick=async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch{}ev=null;$('ib').hidden=true};
+addEventListener('appinstalled',()=>{$('ib').hidden=true})}
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
