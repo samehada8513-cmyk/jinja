@@ -1,6 +1,6 @@
 {
-  "name": "方角と神社",
-  "short_name": "方角と神社",
+  "name": "恵方神社検索アプリ",
+  "short_name": "恵方神社",
   "description": "いる場所から選んだ方角にある神社を探し、参拝を記録できるアプリ",
   "lang": "ja",
   "start_url": "./hougaku-jinja.html",
