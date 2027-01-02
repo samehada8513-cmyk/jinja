@@ -44,6 +44,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .n{color:var(--sub);font-size:14px;margin:8px 0 0}#msg{margin:0;min-height:1.5em;font-size:15px}
 .yt{margin:0;padding:10px 0;border-top:1px solid var(--line);font-weight:700;line-height:2.2}.yt a{color:var(--red);padding:8px 0}
+.inf{padding:20px 0 28px;font-size:14px;color:var(--sub)}.inf p{margin:8px 0 0}.inf nav{display:flex;flex-wrap:wrap;gap:0 18px}.inf nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;border:0;padding:0;font-size:14px;text-decoration:underline}
 </style></head><body>
 <header><div class="in"><a href="hougaku-jinja.html">← 恵方神社検索アプリへ戻る</a><h1>今月のラッキーナンバーと方位</h1></div></header>
 <main class="in">
@@ -71,6 +72,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 <p class="yt"><span id="ym"></span> <a href="https://www.youtube.com/@lovemedolovechan" target="_blank" rel="noopener">占いTV Love Me Do ラブちゃん</a> の動画を<a id="yt" target="_blank" rel="noopener">YouTubeで見る</a></p>
 <p class="n">「YouTubeで見る」を押すと、上で選んだ月の動画が並びます。名前を押すと、チャンネルが開きます。このアプリは個人が作ったもので、動画の発信元とは関係ありません。方位が出てこない月もあります。</p></section>
 </main>
+<footer class="inf"><div class="in"><nav aria-label="規約とお問い合わせ"><a href="kiyaku.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="privacy-center.html">プライバシーセンター</a><a href="menseki.html">免責事項</a><a href="toiawase.html">お問い合わせ</a></nav></div></footer>
 <script>
 const $=i=>document.getElementById(i),KEY='hougaku-lucky',D8='北,北東,東,南東,南,南西,西,北西'.split(',');
 // 保存の形: {"2027-01":{num:"",dir:[0〜7],memo:""}}（0=北から右回り）

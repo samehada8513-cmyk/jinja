@@ -1,0 +1,22 @@
+/* 利用規約・プライバシー・免責事項・お問い合わせのページで共通の見た目 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1210);--ink:light-dark(#1d1512,#f6ece8);--sub:light-dark(#63534d,#c3aea6);--line:light-dark(#e3d8d3,#46332d);--red:light-dark(#c3321c,#ff8468);--band:light-dark(#c3321c,#6e1c10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-wrap:anywhere}
+h1,h2{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:700;line-height:1.35;margin:0}
+h1{font-size:27px}h2{font-size:21px;margin-bottom:8px}h3{font-size:16px;margin:16px 0 4px}
+:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
+.in{max-width:640px;margin:auto;padding:0 16px}
+header{background:var(--band);color:#fff;padding:14px 0 20px}header p{margin:6px 0 0}
+header a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+section{padding:22px 0;border-bottom:1px solid var(--line)}
+p{margin:0 0 10px}section>:last-child{margin-bottom:0}
+ul,ol{margin:0 0 10px;padding-left:1.4em}li{padding:3px 0}
+main a{color:var(--red)}
+.n{color:var(--sub);font-size:14px}
+.box{border:1.5px solid var(--red);border-radius:8px;padding:12px 14px}
+dl{margin:0}dt{font-weight:700;margin-top:14px}dt:first-child{margin-top:0}dd{margin:2px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:0 0 8px;padding:6px 14px;border:1.5px solid var(--red);border-radius:6px;background:none;color:var(--red);font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.mail{font-size:19px;font-weight:700}
+.inf{padding:20px 0 28px;font-size:14px;color:var(--sub)}.inf p{margin:8px 0 0}
+.inf nav{display:flex;flex-wrap:wrap;gap:0 18px}.inf nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.inf a[aria-current]{font-weight:700;text-decoration:none}
