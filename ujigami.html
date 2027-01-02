@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>氏神さまを調べる</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c3321c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1210);--ink:light-dark(#1d1512,#f6ece8);--sub:light-dark(#63534d,#c3aea6);--line:light-dark(#e3d8d3,#46332d);--red:light-dark(#c3321c,#ff8468);--band:light-dark(#c3321c,#6e1c10);--dot:light-dark(#8b7a73,#c3aea6)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+h1,h2{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-weight:700;line-height:1.3;margin:0}
+button,input,select{font:inherit;font-size:16px;min-height:44px;border-radius:6px;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:640px;margin:auto;padding:0 16px}
+header{background:var(--band);color:#fff;padding:14px 0 20px}
+header a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+h1{font-size:27px}h2{font-size:22px;margin-bottom:8px}header p{margin:6px 0 0}
+section{padding:22px 0;border-bottom:1px solid var(--line)}
+p{margin:0 0 10px}.n{color:var(--sub);font-size:14px;margin:8px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--red);background:none;color:var(--red);padding:0 14px;min-height:44px;border-radius:6px;text-decoration:none}
+.btn.p{background:var(--red);color:var(--bg);font-weight:700}.btn:disabled{opacity:.5}
+#gps{width:100%;min-height:52px}
+form{margin-top:16px}label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}form input{flex:1 1 180px}
+input,select{padding:8px 12px;border:1.5px solid var(--dot);background:var(--bg)}select{width:100%}
+#st{margin:12px 0 0;font-weight:700}#st:empty{display:none}
+#pk{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}#pk button{width:100%;text-align:left;border:1.5px solid var(--line);background:none;padding:8px 12px}
+.box{border:1.5px solid var(--red);border-radius:8px;padding:12px 14px;margin:0 0 8px}
+#ls{list-style:none;margin:0;padding:0}#ls li{padding:14px 0;border-bottom:1px solid var(--line)}
+#ls b{display:block;font-size:18px;line-height:1.4;overflow-wrap:anywhere}#ls small{display:block;color:var(--sub);font-size:14px;margin-bottom:8px}
+#more{margin-top:14px}#of{margin-top:14px}#of b{font-size:18px}#of .row{margin-top:8px}
+ol.how{margin:0;padding-left:1.4em}ol.how li{padding:4px 0}
+ul.src{margin:0;padding-left:1.2em;font-size:14px}.src li{padding:3px 0}.src a{color:var(--red)}
+</style></head><body>
+<header><div class="in"><a href="hougaku-jinja.html">← 恵方神社検索アプリへ戻る</a><h1>氏神さまを調べる</h1>
+<p>氏神さまは、住んでいる地域を守ってくださる神さまです。近くの神社から候補を探します。</p></div></header>
+<main class="in">
+<section><h2>場所を決める</h2>
+<p>氏神さまは、今いる場所ではなく<b>住んでいる場所</b>で決まります。外出先では、住所で調べてください。</p>
+<button type="button" class="btn p" id="gps">今いる場所（自宅）で調べる</button>
+<form id="f"><label for="q">住所で調べる</label><div class="row"><input id="q" maxlength="80" required autocomplete="off" placeholder="例：杉並区阿佐谷北1丁目"><button class="btn">調べる</button></div>
+<p class="n">市区町村から町名まで、漢字で入れてください。番地や部屋番号はいりません。</p></form>
+<p id="st" role="status"></p><ul id="pk"></ul>
+<details><summary class="n" style="cursor:pointer;padding:10px 0;margin:0">位置や住所の送り先</summary><p class="n" style="margin:0">調べるときだけ、次のところへ送ります。入れた住所は、国土地理院の住所検索へ。位置は100mほどの単位に丸めて、神社の地図データを持つOpenStreetMapの検索サービス（overpass-api.de。つながらないときは overpass.private.coffee）へ。このページは、調べた場所を保存しません。</p></details></section>
+<section id="res" hidden><h2 id="rt"></h2>
+<p class="box">ここに出るのは候補です。近い順に並べていますが、<b>一番近い神社が氏神さまとは限りません。</b></p>
+<ol id="ls"></ol><button type="button" class="btn" id="more" hidden>もっと見る</button></section>
+<section><h2>正式に確かめる</h2>
+<ol class="how"><li>候補の神社を訪ねて、「この住所の氏神さまはこちらですか」と神職の方に聞きます。</li><li>神職の方がいないときや、分からないときは、都道府県の神社庁に電話で聞けます。町名まで伝えると調べてもらいやすくなります。</li></ol>
+<div style="margin-top:14px"><label for="pf">住んでいる都道府県</label><select id="pf"></select></div><div id="of" aria-live="polite"></div></section>
+<section><h2>出典と参考</h2><ul class="src">
+<li>神社の位置：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>（ODbL）。載っていない神社もあります。</li>
+<li>住所の検索：<a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener">国土地理院</a></li>
+<li>氏神さまの説明と調べ方：神社本庁「<a href="https://www.jinjahoncho.or.jp/shinto/ujigami/" target="_blank" rel="noopener">氏神さまについて</a>」「<a href="https://www.jinjahoncho.or.jp/faq/" target="_blank" rel="noopener">よくあるご質問</a>」</li>
+<li>電話番号：神社本庁「<a href="https://www.jinjahoncho.or.jp/jinjahoncho/jinjacho/" target="_blank" rel="noopener">神社庁一覧</a>」（2027年1月2日に確認）</li></ul></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const lnk=(t,h,c='btn')=>{const a=el('a',t,c);a.href=h;if(!h.startsWith('tel:')){a.target='_blank';a.rel='noopener'}return a};
+// 都道府県と神社庁の電話番号（都道府県番号の順）
+const PF='北海道 011-621-0769,青森県 017-781-9461,岩手県 019-622-8648,宮城県 022-222-6663,秋田県 018-892-7932,山形県 023-622-4509,福島県 024-925-0457,茨城県 029-257-0111,栃木県 028-625-2011,群馬県 027-326-2274,埼玉県 048-643-3542,千葉県 043-310-7166,東京都 03-3404-6525,神奈川県 045-761-6387,新潟県 0256-32-0613,富山県 076-432-7390,石川県 076-252-7771,福井県 0776-34-5846,山梨県 055-288-0003,長野県 026-232-3355,岐阜県 058-273-3525,静岡県 054-261-9030,愛知県 052-682-8041,三重県 059-226-8042,滋賀県 077-524-2753,京都府 075-863-6677,大阪府 06-6245-5741,兵庫県 078-341-1145,奈良県 0744-22-4731,和歌山県 073-446-5611,鳥取県 0857-24-7699,島根県 0853-53-2149,岡山県 086-270-2122,広島県 0829-30-5665,山口県 083-922-0506,徳島県 088-663-5102,香川県 087-831-2775,愛媛県 089-966-6640,高知県 088-823-4304,福岡県 092-641-3505,佐賀県 0952-23-2616,長崎県 095-827-5689,熊本県 096-322-7474,大分県 097-532-2784,宮崎県 0985-25-1775,鹿児島県 099-223-0061,沖縄県 098-868-3697'.split(',').map(s=>s.split(' '));
+// 氏神さまを調べるページを公開している神社庁
+const WEB={富山県:'https://toyama-jinjacho.sakura.ne.jp/%e5%af%8c%e5%b1%b1%e7%9c%8c%e6%b0%8f%e7%a5%9e%e7%a5%9e%e7%a4%be%e6%a4%9c%e7%b4%a2',石川県:'https://www.ishikawa-jinjacho.or.jp/shrine/',愛知県:'http://aichi-jinjacho.or.jp/ujigami.html',島根県:'https://www.shimane-jinjacho.or.jp/ujigami/index.html',岡山県:'https://www.okayama-jinjacho.or.jp/search/ujiko/',愛媛県:'https://ehime-jinjacho.jp/jinja/',熊本県:'https://kumamotokenjinjacho.jp/patron-god/'};
+$('pf').append(new Option('選んでください',''),...PF.map(p=>new Option(p[0],p[0])));
+function office(){const p=PF.find(x=>x[0]===$('pf').value),o=$('of');o.replaceChildren();if(!p)return;
+ o.append(el('b',p[0]+'神社庁'));const r=el('div',null,'row');r.append(lnk('電話 '+p[1],'tel:'+p[1].replace(/-/g,'')));if(WEB[p[0]])r.append(lnk('地域から氏神さまを探す（公式）',WEB[p[0]],'btn p'));o.append(r);
+ if(p[0]==='熊本県')o.append(el('p','公式の検索は、人吉・球磨地方だけの試験運用です。','n'));
+ o.append(el('p','年末年始は電話がつながりにくいことがあります。','n'))}
+$('pf').onchange=office;
+const setPf=n=>{$('pf').value=PF.some(p=>p[0]===n)?n:'';office()};
+const say=t=>{$('st').textContent=t};
+const rad=Math.PI/180,D8='北,北東,東,南東,南,南西,西,北西'.split(',');
+const polar=(a,o,b,p)=>{const d=(p-o)*rad,A=a*rad,B=b*rad,s=Math.sin((B-A)/2)**2+Math.cos(A)*Math.cos(B)*Math.sin(d/2)**2;
+ return[12742*Math.asin(Math.sqrt(s)),(Math.atan2(Math.sin(d)*Math.cos(B),Math.cos(A)*Math.sin(B)-Math.sin(A)*Math.cos(B)*Math.cos(d))/rad+360)%360]};
+const HOST=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+async function getJ(u,o,ms){const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{...o,signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+async function around(la,lo,km,pref){const p=la.toFixed(3)+','+lo.toFixed(3),
+ body='data='+encodeURIComponent(`[out:json][timeout:25];${pref?`is_in(${p})->.a;area.a["boundary"="administrative"]["admin_level"="4"];out tags;`:''}nwr["amenity"="place_of_worship"]["religion"="shinto"]["name"](around:${km*1000},${p});out center tags;`);
+ for(const h of HOST)try{const j=await getJ(h,{method:'POST',body,headers:{'Content-Type':'application/x-www-form-urlencoded'}},30000);if(Array.isArray(j.elements)&&!j.remark)return j.elements}catch{}
+ return null}
+let run=0,L=[],shown=0,last=null;
+async function search(la,lo,name,pref){const id=++run;last=[la,lo,name,pref];$('pk').replaceChildren();$('res').hidden=true;setPf(pref);say('近くの神社を探しています…');
+ let E=null,km=0,pn=pref;
+ for(const k of[3,10]){let e=await around(la,lo,k,!pn);if(!e&&!pn&&id===run)e=await around(la,lo,k,false);if(id!==run)return;if(!e)break;
+  const a=e.find(x=>x.type==='area'&&PF.some(p=>p[0]===(x.tags['name:ja']||x.tags.name)));if(a&&!pn){pn=a.tags['name:ja']||a.tags.name;setPf(pn)}
+  E=e.filter(x=>x.type!=='area');km=k;if(E.length>=3)break}
+ if(!E){say('神社の情報を読み込めませんでした。 ');const b=el('button','もう一度探す','btn');b.type='button';b.onclick=()=>search(...last);$('st').append(b);return}
+ L=[];for(const s of E.map(e=>{const a=e.lat??e.center?.lat,o=e.lon??e.center?.lon,[k,b]=polar(la,lo,a,o);return{n:String(e.tags.name),a,o,k,b,w:e.tags.website||e.tags['contact:website']||''}}).filter(s=>Number.isFinite(s.k)).sort((x,y)=>x.k-y.k))
+  if(!L.some(t=>t.n===s.n&&Math.hypot(t.a-s.a,t.o-s.o)<.001))L.push(s); // 同じ神社が点と敷地で2回出るのを防ぐ
+ if(!L.length){say(`${name}から${km}km以内に、地図データに載っている神社が見つかりませんでした。下の神社庁に聞いてみてください。`);return}
+ say(`${name}から${km}km以内に${L.length}社ありました。`);$('rt').textContent=name+'の氏神さまの候補';$('ls').replaceChildren();shown=0;more();$('res').hidden=false;$('res').scrollIntoView({block:'start'})}
+function more(){for(const s of L.slice(shown,shown+=5)){const l=el('li'),r=el('div',null,'row');
+  l.append(el('b',s.n),el('small',`約${s.k<1?Math.max(10,Math.round(s.k*100)*10)+'m':s.k.toFixed(1)+'km'}　${D8[Math.round(s.b/45)%8]}の方角`));
+  r.append(lnk('地図','https://www.google.com/maps/search/?api=1&query='+s.a+','+s.o),lnk('氏子の地域をネットで探す','https://www.google.com/search?q='+encodeURIComponent(`${s.n} ${$('pf').value} 氏子区域 町名`)));
+  if(/^https?:\/\//i.test(s.w))r.append(lnk('神社のサイト',s.w));l.append(r);$('ls').append(l)}
+ $('more').hidden=shown>=L.length}
+$('more').onclick=more;
+$('gps').onclick=()=>{if(!navigator.geolocation){say('このブラウザは位置情報に対応していません。住所で調べてください。');return}
+ const id=++run;$('pk').replaceChildren();say('現在地を確認しています…');
+ navigator.geolocation.getCurrentPosition(p=>{if(id===run)search(p.coords.latitude,p.coords.longitude,'今いる場所','')},e=>{if(id===run)say(e.code===1?'位置情報が許可されていません。スマホの設定で許可するか、住所で調べてください。':'現在地を取得できませんでした。もう一度試すか、住所で調べてください。')},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})};
+$('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.normalize('NFKC').trim();if(!q)return;const id=++run;$('q').blur();$('pk').replaceChildren();$('res').hidden=true;say('住所を探しています…');
+ let j;try{j=await getJ('https://msearch.gsi.go.jp/address-search/AddressSearch?q='+encodeURIComponent(q),{},15000)}catch{if(id===run)say('住所の検索につながりませんでした。少し待ってから、もう一度試してください。');return}
+ if(id!==run)return;
+ const a=(Array.isArray(j)?j:[]).map(x=>{const t=String(x.properties?.title||''),c=x.geometry?.coordinates||[],p=(PF.find(p=>t.startsWith(p[0]))||PF[parseInt(String(x.properties?.addressCode||'').slice(0,2),10)-1]||[''])[0];return{t,p,la:c[1],lo:c[0]}}).filter(x=>x.t&&Number.isFinite(x.la)&&Number.isFinite(x.lo)).slice(0,10);
+ if(!a.length){say('住所が見つかりません。市区町村から町名までを漢字で入れてください。');return}
+ if(a.length===1){search(a[0].la,a[0].lo,a[0].t,a[0].p);return}
+ say('近いものを選んでください。');
+ $('pk').replaceChildren(...a.map(x=>{const l=el('li'),b=el('button',x.t.startsWith(x.p)?x.t:`${x.t}（${x.p}）`);b.type='button';b.onclick=()=>search(x.la,x.lo,x.t,x.p);l.append(b);return l}))};
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
