@@ -390,6 +390,7 @@ $('kp').onclick=()=>move(-1);$('kn').onclick=()=>move(1);$('k0').onclick=()=>{cu
 $('ki').onchange=e=>{const v=e.target.value;if(/^\d{4}-\d\d-\d\d$/.test(v)&&v>=MIN&&v<=MAX)cur=v;show()};
 $('ky').onchange=$('ke').onchange=()=>{B={y:+$('ky').value||0,e:$('ke').checked};try{localStorage.setItem(BK,JSON.stringify(B))}catch{}show()};
 $('kj').onclick=()=>{$('k0').click();$('koyomi').scrollIntoView()};
+addEventListener('pageshow',e=>{if(!e.persisted)return;try{const b=JSON.parse(localStorage.getItem(BK)||'{}');if(Number.isInteger(b.y)){B={y:b.y,e:!!b.e};$('ky').value=B.y||'';$('ke').checked=B.e;show()}}catch{}});
 document.addEventListener('visibilitychange',()=>{const t=iso(now());if(document.hidden||t===tod)return;const same=cur===tod;tod=t;if(same&&t>=MIN&&t<=MAX)cur=t;show()});
 show();
 // 「今月のラッキーナンバーと方位」のページとの行き来（#houi=0〜7、0=北から右回り）

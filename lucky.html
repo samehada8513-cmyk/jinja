@@ -32,6 +32,14 @@ input,textarea{width:100%;padding:8px 12px;border:1.5px solid var(--dot);backgro
 #grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:360px}
 #grid button{min-height:56px;border:1.5px solid var(--dot);background:none}#grid b{font-size:20px}
 #grid button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
+.ok{display:flex;align-items:center;gap:8px;font-weight:400;cursor:pointer;min-height:44px}.ok input{width:22px;height:22px;min-height:22px;flex:none;accent-color:var(--red)}
+select{font:inherit;font-size:16px;font-weight:400;width:100%;min-height:44px;padding:0 12px;border:1.5px solid var(--dot);border-radius:6px;background:var(--bg);color:inherit}
+#kr{font-size:18px;font-weight:700;margin:10px 0;line-height:1.45}
+#kb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:420px}
+#kb>*{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:88px;padding:6px 2px;border:1.5px solid var(--line);border-radius:8px;background:none;text-align:center;line-height:1.3}
+#kb b{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:20px}#kb span{font-size:13px}#kb em{font-style:normal;font-size:13px;font-weight:700}
+#kb .g{background:var(--red);border-color:var(--red);color:var(--bg)}#kb .x{border-style:dashed;border-color:var(--dot);color:var(--sub)}#kb .c{border-color:transparent;color:var(--sub)}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 #grid span{display:grid;place-items:center;color:var(--sub);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .n{color:var(--sub);font-size:14px;margin:8px 0 0}#msg{margin:0;min-height:1.5em;font-size:15px}
@@ -40,7 +48,16 @@ ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line)}li a{c
 <header><div class="in"><a href="hougaku-jinja.html">← 方角と神社へ戻る</a><h1>今月のラッキーナンバーと方位</h1></div></header>
 <main class="in">
 <section><div class="mo"><button type="button" class="btn" id="mp">前の月</button><h2 id="mt" aria-live="polite"></h2><button type="button" class="btn" id="mn">次の月</button></div>
-<div id="card"></div></section>
+<div id="kw"><h2>吉方位（九星気学）</h2>
+<p class="n" id="kp" style="margin:0 0 10px"></p>
+<label>生まれた年（吉方位は人によって変わります）<select id="ky"></select></label>
+<label class="ok"><input type="checkbox" id="ke">1月1日〜節分（2月3日ごろ）の生まれ</label>
+<p id="kr" role="status"></p><div id="kb" role="group" aria-label="八方位の吉凶。押すとその方角の神社を探します"></div>
+<p class="n">上が北です。方角を押すと、その方角の神社を探します。下の「おすすめ動画」の占いとは別のものです。</p>
+<details><summary>月の吉方位の決め方</summary><p class="n">九星気学という占いの、その月の盤だけで見ています。自分の星と相性のよい星がある方角を吉、次の方角を凶としています。五黄殺（五黄土星がある方角）、暗剣殺（その反対）、月破（その月の十二支の反対）、本命殺（自分の星がある方角）、本命的殺（その反対）。どれにも当たらず相性もよくない方角は「―」です。</p>
+<p class="n">月の区切りは1日ではなく、節入りという暦の節目です。その日だけの吉凶を見る「毎日の吉方位」や、1年を通して決まる「恵方」とは別のものなので、重ならないことがあります。流派によって決め方が違うこともあります。</p>
+<p class="n">生まれた年は、このブラウザの中だけに保存され、「毎日の吉方位」と共通です。</p></details></div></section>
+<section><h2>自分のメモ</h2><div id="card"></div></section>
 <section><h2 id="ft"></h2>
 <form id="f" autocomplete="off">
 <label>ラッキーナンバー<input id="num" maxlength="40" placeholder="例：1・2・3"></label>
@@ -65,14 +82,36 @@ let tod=ym(new Date()),cur=tod,sel=new Set(),dirty=false;
 const label=k=>{const[y,m]=k.split('-');return`${y}年${+m}月`};
 const rec=k=>{const r=load()[k];return r&&typeof r==='object'?{num:String(r.num||''),dir:(Array.isArray(r.dir)?r.dir:[]).filter(i=>D8[i]),memo:String(r.memo||'')}:null};
 function card(){const r=rec(cur),c=$('card');c.replaceChildren();$('del').hidden=!r;
- if(!r){c.append(el('p','まだ書き込みがありません。占いで見た数字と方位を、下に書き込んでください。'));return}
+ if(!r){c.append(el('p','まだ書き込みがありません。動画などで気になった数字や方位があれば、下に書き込めます。'));return}
  c.append(el('p','ラッキーナンバー','k'),el('p',r.num||'―','big'),el('p','ラッキー方位','k'),el('p',r.dir.map(i=>D8[i]).join('・')||'―','big'));
  if(r.memo)c.append(el('p',r.memo,'mm'));
- if(r.dir.length){const g=el('div',null,'go');for(const i of r.dir){const b=el('button',D8[i]+'の神社を探す','btn p');b.type='button';b.onclick=()=>{location.href='hougaku-jinja.html#houi='+i};g.append(b)}c.append(g)}}
+ if(r.dir.length){const g=el('div',null,'go');for(const i of r.dir){const b=el('button',D8[i]+'の神社を探す','btn p');b.type='button';b.onclick=()=>goTo(i);g.append(b)}c.append(g)}}
+// 月の吉方位（九星気学の月の盤）。MS:2024年からの、各月の節入りの日（1月〜12月）
+const MS=[[6,4,5,4,5,5,6,7,7,8,7,7],[5,3,5,4,5,5,7,7,7,8,7,7],[5,4,5,5,5,6,7,7,7,8,7,7],[5,4,6,5,6,6,7,8,8,8,8,7],[6,4,5,4,5,5,6,7,7,8,7,6],[5,3,5,4,5,5,7,7,7,8,7,7],[5,4,5,5,5,5,7,7,7,8,7,7],[5,4,6,5,6,6,7,8,8,8,8,7],[6,4,5,4,5,5,6,7,7,8,7,6],[5,3,5,4,5,5,7,7,7,8,7,7],[5,4,5,5,5,5,7,7,7,8,7,7],[5,4,6,5,6,6,7,8,8,8,7,7],[6,4,5,4,5,5,6,7,7,8,7,6],[5,3,5,4,5,5,7,7,7,8,7,7],[5,4,5,5,5,5,7,7,7,8,7,7],[5,4,6,5,6,6,7,8,8,8,7,7],[6,4,5,4,5,5,6,7,7,8,7,6],[5,3,5,4,5,5,7,7,7,8,7,7],[5,4,5,5,5,5,7,7,7,8,7,7],[5,4,6,5,5,6,7,7,8,8,7,7],[6,4,5,4,5,5,6,7,7,8,7,6],[5,3,5,4,5,5,7,7,7,8,7,7],[5,4,5,4,5,5,7,7,7,8,7,7],[5,4,6,5,5,6,7,7,8,8,7,7],[6,4,5,4,5,5,6,7,7,7,7,6],[5,3,5,4,5,5,7,7,7,8,7,7],[5,4,5,4,5,5,7,7,7,8,7,7]];
+const ST='一白水星,二黒土星,三碧木星,四緑木星,五黄土星,六白金星,七赤金星,八白土星,九紫火星'.split(','),GO=[4,2,0,0,2,3,3,2,1],PO=[1,8,3,4,9,2,7,6],SD=[0,1,1,2,3,3,4,5,5,6,7,7];
+const md=(n,k)=>(n%k+k)%k,m9=n=>md(n-1,9)+1,yStar=y=>m9(2027-y),setsu=(y,m)=>m>12?setsu(y+1,1):MS[y-2024]?+MS[y-2024][m-1]:0;
+function board(y,m,h){const mi=md(m-2,12),ys=yStar(m<2?y-1:y),ms=m9([8,5,2][(ys-1)%3]-mi),at=PO.map(p=>m9(ms+p-5)),bad=PO.map(()=>[]);
+ const mark=(s,a,b)=>{const i=at.indexOf(s);if(i<0)return;bad[i].push(a);bad[(i+4)%8].push(b)};
+ mark(5,'五黄殺','暗剣殺');bad[(SD[(mi+2)%12]+4)%8].push('月破');if(h)mark(h,'本命殺','本命的殺');
+ return{ms,c:at.map((s,i)=>{const g=h?md(GO[s-1]-GO[h-1],5):9;return{s,i,bad:bad[i],good:!bad[i].length&&(g===0||g===1||g===4)}})}}
+const BK='hougaku-birth',bload=()=>{try{const b=JSON.parse(localStorage.getItem(BK)||'{}');if(Number.isInteger(b.y)&&b.y>=1920&&b.y<=new Date().getFullYear())return{y:b.y,e:!!b.e}}catch{}return{y:0,e:false}};
+const era=y=>y>=2020?`令和${y-2018}`:y===2019?'平成31・令和元':y>=1990?`平成${y-1988}`:y===1989?'昭和64・平成元':y>=1927?`昭和${y-1925}`:y===1926?'大正15・昭和元':`大正${y-1911}`;
+$('ky').append(new Option('選んでください',''));for(let y=new Date().getFullYear();y>=1920;y--)$('ky').append(new Option(`${y}年（${era(y)}年）`,y));
+const goTo=i=>{if(dirty&&!put())return;location.href='hougaku-jinja.html#houi='+i};
+function kiku(){const[y,m]=cur.split('-').map(Number),a=y>=2025?setsu(y,m):0;$('kw').hidden=!a;if(!a)return;
+ const B=bload(),h=B.y?yStar(B.y-(B.e?1:0)):0,{ms,c}=board(y,m,h),z=setsu(y,m+1),nm=m%12+1,now=new Date();$('ky').value=B.y||'';$('ke').checked=B.e;
+ $('kp').textContent=`${m}月${a}日から${z?nm+'月'+(z-1)+'日まで':''}の方位です。`+(cur===ym(now)&&now.getDate()<a?`今日はまだ前の月の期間なので、「前の月」を見てください。`:'');
+ const gd=c.filter(x=>x.good).map(x=>D8[x.i]),bd=c.filter(x=>x.bad.length).map(x=>D8[x.i]);
+ $('kr').textContent=h?`あなたの星は${ST[h-1]}。${gd.length?'吉方位は '+gd.join('・'):'この月は吉方位がありません'}`:`だれにとっても避けたい方角は ${bd.join('・')}。生まれた年を選ぶと吉方位が出ます。`;
+ const mid=el('div',null,'c');mid.append(el('span','この月の星'),el('b',ST[ms-1].slice(0,2)),el('span',ST[ms-1].slice(2)));
+ $('kb').replaceChildren(...[7,0,1,6,-1,2,5,4,3].map(i=>{if(i<0)return mid;const x=c[i],e=el('button',null,x.good?'g':x.bad.length?'x':'');e.type='button';
+  e.append(el('b',D8[i]),el('span',ST[x.s-1]),...(x.bad.length?x.bad.map((t,j)=>el('em',(j?'':'凶 ')+t)):[el('em',x.good?'吉':h?'―':'')]));e.onclick=()=>goTo(i);return e}))}
+$('ky').onchange=$('ke').onchange=()=>{try{localStorage.setItem(BK,JSON.stringify({y:+$('ky').value||0,e:$('ke').checked}))}catch{}kiku()};
+addEventListener('pageshow',e=>{if(e.persisted)kiku()});
 const grid=()=>{for(const b of $('grid').querySelectorAll('button'))b.setAttribute('aria-pressed',sel.has(+b.value))};
 function show(){const r=rec(cur);$('mt').textContent=label(cur);$('yt').textContent=label(cur)+'の動画をYouTubeで見る';$('yt').href='https://www.youtube.com/channel/UCL6F7R0unHipZwsXJ3hVHzg/search?query='+encodeURIComponent(label(cur)+' 予言');
  $('ft').textContent=`${+cur.slice(5)}月の分を書き込む`;
- $('num').value=r?r.num:'';$('memo').value=r?r.memo:'';sel=new Set(r?r.dir:[]);dirty=false;grid();card()}
+ $('num').value=r?r.num:'';$('memo').value=r?r.memo:'';sel=new Set(r?r.dir:[]);dirty=false;grid();card();kiku()}
 for(const i of[7,0,1,6,-1,2,5,4,3]){if(i<0){$('grid').append(el('span','上が北'));continue}
  const b=el('button');b.type='button';b.value=i;b.append(el('b',D8[i]));b.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);dirty=true;grid()};$('grid').append(b)}
 $('num').oninput=$('memo').oninput=()=>{dirty=true};
@@ -89,7 +128,7 @@ let arm=0;$('del').onclick=()=>{if(!arm){arm=setTimeout(()=>{arm=0;$('del').text
  clearTimeout(arm);arm=0;$('del').textContent='この月を消す';const a=load();delete a[cur];if(save(a)){show();$('msg').textContent='消しました。'}};
 // 開いたまま月が変わったら、新しい月に切り替える（書きかけのときは動かさない）
 document.addEventListener('visibilitychange',()=>{const t=ym(new Date());if(document.hidden||t===tod)return;const same=cur===tod;tod=t;if(same&&!dirty){cur=t;show()}});
-addEventListener('storage',e=>{if(e.key===KEY&&!dirty)show()});
+addEventListener('storage',e=>{if(e.key===KEY&&!dirty)show();if(e.key===BK)kiku()});
 show();
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
