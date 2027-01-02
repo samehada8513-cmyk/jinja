@@ -43,7 +43,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 #grid span{display:grid;place-items:center;color:var(--sub);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .n{color:var(--sub);font-size:14px;margin:8px 0 0}#msg{margin:0;min-height:1.5em;font-size:15px}
-ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line)}li a{color:var(--red);display:block;padding:11px 0;font-weight:700}li small{display:block;color:var(--sub);font-weight:400;font-size:14px}
+.yt{margin:0;padding:10px 0;border-top:1px solid var(--line);font-weight:700;line-height:2.2}.yt a{color:var(--red);padding:8px 0}
 </style></head><body>
 <header><div class="in"><a href="hougaku-jinja.html">← 方角と神社へ戻る</a><h1>今月のラッキーナンバーと方位</h1></div></header>
 <main class="in">
@@ -67,9 +67,9 @@ ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line)}li a{c
 <p id="msg" role="status"></p></form>
 <p class="n">書き込んだ内容は、このブラウザの中だけに保存されます。ほかの人には見えません。</p></section>
 <section><h2>おすすめ動画</h2>
-<p style="margin:0 0 10px">その月の注目の数字や漢字、気をつけたい日、ラッキーフードなどを話している、月ごとの占い動画です。見て気になった数字や方位を、上の欄に書き込めます。</p>
-<ul><li><a id="yt" target="_blank" rel="noopener"></a></li></ul>
-<p class="n">押すとYouTubeが開き、上で選んだ月の動画が並びます。このアプリは個人が作ったもので、動画の発信元とは関係ありません。方位が出てこない月もあります。</p></section>
+<p style="margin:0 0 10px">占い師のLove Me Do（ラブちゃん）さんが、その月の注目の数字や漢字、気をつけたい日、ラッキーフードなどを話している、月ごとの占い動画です。見て気になった数字や方位を、上の欄に書き込めます。</p>
+<p class="yt"><span id="ym"></span> <a href="https://www.youtube.com/@lovemedolovechan" target="_blank" rel="noopener">占いTV Love Me Do ラブちゃん</a> の動画を<a id="yt" target="_blank" rel="noopener">YouTubeで見る</a></p>
+<p class="n">「YouTubeで見る」を押すと、上で選んだ月の動画が並びます。名前を押すと、チャンネルが開きます。このアプリは個人が作ったもので、動画の発信元とは関係ありません。方位が出てこない月もあります。</p></section>
 </main>
 <script>
 const $=i=>document.getElementById(i),KEY='hougaku-lucky',D8='北,北東,東,南東,南,南西,西,北西'.split(',');
@@ -109,7 +109,7 @@ function kiku(){const[y,m]=cur.split('-').map(Number),a=y>=2025?setsu(y,m):0;$('
 $('ky').onchange=$('ke').onchange=()=>{try{localStorage.setItem(BK,JSON.stringify({y:+$('ky').value||0,e:$('ke').checked}))}catch{}kiku()};
 addEventListener('pageshow',e=>{if(e.persisted)kiku()});
 const grid=()=>{for(const b of $('grid').querySelectorAll('button'))b.setAttribute('aria-pressed',sel.has(+b.value))};
-function show(){const r=rec(cur);$('mt').textContent=label(cur);$('yt').textContent=label(cur)+'の動画をYouTubeで見る';$('yt').href='https://www.youtube.com/channel/UCL6F7R0unHipZwsXJ3hVHzg/search?query='+encodeURIComponent(label(cur)+' 予言');
+function show(){const r=rec(cur);$('mt').textContent=label(cur);$('ym').textContent=label(cur);$('yt').href='https://www.youtube.com/channel/UCL6F7R0unHipZwsXJ3hVHzg/search?query='+encodeURIComponent(label(cur)+' 予言');
  $('ft').textContent=`${+cur.slice(5)}月の分を書き込む`;
  $('num').value=r?r.num:'';$('memo').value=r?r.memo:'';sel=new Set(r?r.dir:[]);dirty=false;grid();card();kiku()}
 for(const i of[7,0,1,6,-1,2,5,4,3]){if(i<0){$('grid').append(el('span','上が北'));continue}
