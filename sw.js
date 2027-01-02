@@ -1,6 +1,6 @@
 // 恵方神社検索アプリ — オフラインでも開けるようにするための仕組み（サービスワーカー）
 // アプリを更新したら CACHE の番号を1つ上げると、古い保存分が入れ替わります。
-const CACHE = 'jinja-v13';
+const CACHE = 'jinja-v14';
 const SHELL = [
   './',
   './index.html',
