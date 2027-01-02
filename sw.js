@@ -1,6 +1,6 @@
 // 方角と神社 — オフラインでも開けるようにするための仕組み（サービスワーカー）
 // アプリを更新したら CACHE の番号を1つ上げると、古い保存分が入れ替わります。
-const CACHE = 'jinja-v4';
+const CACHE = 'jinja-v5';
 const SHELL = [
   './',
   './index.html',
