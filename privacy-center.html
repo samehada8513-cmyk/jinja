@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>プライバシーセンター｜恵方神社検索アプリ</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c3321c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="info.css">
+</head><body>
+<header><div class="in"><a href="hougaku-jinja.html">← 恵方神社検索アプリへ戻る</a><h1>プライバシーセンター</h1><p>どの操作で何が送られ、何がスマホに残るのかを、やさしく説明します。</p></div></header>
+<main class="in">
+<section><h2>まず知っていただきたいこと</h2>
+<ul><li>会員登録はありません。</li><li>参拝の記録や御朱印の写真は、お使いのスマホのブラウザの中だけにあります。運営者にも、ほかの人にも見えません。</li>
+<li>位置情報は、近くの神社を探すために外部の検索サービスへ送られます。運営者には届きません。</li><li>広告や、利用のようすを集計するしくみは使っていません。</li></ul>
+<p>正式な方針は<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p></section>
+<section><h2>操作ごとに送られるもの</h2><dl>
+<dt>最初の画面を開く、場所を変える</dt><dd>出発地の位置が、神社の検索サービス（OpenStreetMapのデータを使う海外のサービス）へ送られます。最初は東京駅で、前に現在地を使ったときは、そのとき保存した位置です。背景の地図のため、見ている地域が国土地理院に伝わります。</dd>
+<dt>現在地のボタンを押す</dt><dd>スマホが許可を求め、許可したときだけ位置を使います。その位置は上と同じように送られ、次に開いたときのためにブラウザに保存されます。</dd>
+<dt>方位センサーを使う</dt><dd>スマホの向きを画面の中だけで使います。どこにも送りません。</dd>
+<dt>氏神さまを調べる</dt><dd>入れた住所は国土地理院へ、100mほどの単位に丸めた位置は神社の検索サービスへ送られます。このページは調べた場所を保存しません。</dd>
+<dt>参拝の記録、写真、生まれた年、ラッキーナンバーを入れる</dt><dd>どこにも送りません。写真は、撮影場所の情報を除いて保存します。</dd>
+<dt>地図や動画などのリンクを押す</dt><dd>Googleマップ、YouTubeなどのサイトへ移ります。そこからは、移った先の方針に従って扱われます。</dd></dl></section>
+<section><h2>位置情報を使いたくないとき</h2>
+<p>現在地を使わず、市区町村の名前を入れて出発地を選べば、神社を探せます。</p>
+<p>一度許可した後に止めるには、iPhoneでは「設定」＞「プライバシーとセキュリティ」＞「位置情報サービス」で、お使いのブラウザの許可を変えます。保存された現在地は、出発地に別の市区町村を選ぶと置き換わります。</p></section>
+<section id="kesu"><h2>記録を消したいとき</h2><dl>
+<dt>参拝の記録</dt><dd>参拝記録帳で、消したい記録の「削除」を押します。付けた写真も一緒に消えます。</dd>
+<dt>御朱印の写真</dt><dd>記録の「編集」を押し、写真を外して保存します。</dd>
+<dt>生まれた年</dt><dd>生まれた年の欄で「選んでください」を選びます。</dd>
+<dt>ラッキーナンバーと方位</dt><dd>消したい月を開き、「この月を消す」を押します。</dd>
+<dt>全部まとめて</dt><dd>ブラウザの設定で、このサイトのデータを消します。ブラウザの履歴やデータをまとめて消したときも、本アプリの記録が一緒に消えることがあります。</dd></dl>
+<p class="box" style="margin-top:14px">消した記録は元に戻せません。残したいものがあるときは、先に参拝記録帳の「書き出す」で控えを作ってください。控えのファイルには、メモや写真も入ります。人に渡すときはご注意ください。</p></section>
+<section><h2>家族とスマホを一緒に使うとき</h2>
+<p>同じブラウザを使う人は、参拝の記録や写真を見ることができます。見られたくない内容は、メモに書かないでください。</p></section>
+<section><h2>分からないとき</h2><p>取り扱いについてのご質問は、<a href="toiawase.html">お問い合わせ</a>からどうぞ。</p></section>
+</main>
+<footer class="inf"><div class="in"><nav aria-label="規約とお問い合わせ"><a href="kiyaku.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="privacy-center.html" aria-current="page">プライバシーセンター</a><a href="menseki.html">免責事項</a><a href="toiawase.html">お問い合わせ</a></nav></div></footer>
+<script>
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>

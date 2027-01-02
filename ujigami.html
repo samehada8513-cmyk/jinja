@@ -34,6 +34,7 @@ input,select{padding:8px 12px;border:1.5px solid var(--dot);background:var(--bg)
 #more{margin-top:14px}#of{margin-top:14px}#of b{font-size:18px}#of .row{margin-top:8px}
 ol.how{margin:0;padding-left:1.4em}ol.how li{padding:4px 0}
 ul.src{margin:0;padding-left:1.2em;font-size:14px}.src li{padding:3px 0}.src a{color:var(--red)}
+.inf{padding:20px 0 28px;font-size:14px;color:var(--sub)}.inf p{margin:8px 0 0}.inf nav{display:flex;flex-wrap:wrap;gap:0 18px}.inf nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;border:0;padding:0;font-size:14px;text-decoration:underline}
 </style></head><body>
 <header><div class="in"><a href="hougaku-jinja.html">← 恵方神社検索アプリへ戻る</a><h1>氏神さまを調べる</h1>
 <p>氏神さまは、住んでいる地域を守ってくださる神さまです。近くの神社から候補を探します。</p></div></header>
@@ -57,6 +58,7 @@ ul.src{margin:0;padding-left:1.2em;font-size:14px}.src li{padding:3px 0}.src a{c
 <li>氏神さまの説明と調べ方：神社本庁「<a href="https://www.jinjahoncho.or.jp/shinto/ujigami/" target="_blank" rel="noopener">氏神さまについて</a>」「<a href="https://www.jinjahoncho.or.jp/faq/" target="_blank" rel="noopener">よくあるご質問</a>」</li>
 <li>電話番号：神社本庁「<a href="https://www.jinjahoncho.or.jp/jinjahoncho/jinjacho/" target="_blank" rel="noopener">神社庁一覧</a>」（2027年1月2日に確認）</li></ul></section>
 </main>
+<footer class="inf"><div class="in"><nav aria-label="規約とお問い合わせ"><a href="kiyaku.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="privacy-center.html">プライバシーセンター</a><a href="menseki.html">免責事項</a><a href="toiawase.html">お問い合わせ</a></nav></div></footer>
 <script>
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const lnk=(t,h,c='btn')=>{const a=el('a',t,c);a.href=h;if(!h.startsWith('tel:')){a.target='_blank';a.rel='noopener'}return a};
